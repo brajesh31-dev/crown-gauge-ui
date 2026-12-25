@@ -1,12 +1,14 @@
 # Crown & Gauge UI
 
-**Time, tension, and tolerances.** Original tactile precision-workshop controls by Brajesh Kumar.
+**Objects that respond.** Original tactile precision-workshop controls by Brajesh Kumar.
 
 [Interactive gallery](https://brajesh31-dev.github.io/crown-gauge-ui/) · [Source](https://github.com/brajesh31-dev/crown-gauge-ui) · [Deployment checks](https://github.com/brajesh31-dev/crown-gauge-ui/actions) · [Design architecture](docs/DESIGN.md) · [Artwork provenance](docs/ARTWORK.md)
 
-![The original three-quarter-view movement assembly fixture](movement-jig/art/fixture.webp)
+![Original contemporary optical instrument](optic-bench/art/bench.webp)
 
-Crown & Gauge explores how a physical object can serve as the actual interface rather than being an illustration behind an ordinary button. It draws on the material language of finely machined workshop instruments: restrained bronze, nickel, blue steel, ceramic and walnut, real-looking separate pieces, functional feedback, and deliberate movement. The source is a development preview, not a released package.
+![Original photographic-style specimen](optic-bench/art/specimen.webp)
+
+Crown & Gauge explores how a physical object can serve as the actual interface rather than being an illustration behind an ordinary button. It draws on two related material studies: contemporary ceramic, petrol-blue detailing and polished nickel; and traditional bronze, blued steel and walnut. Real separate parts, genuine state changes, and deliberate movement remain the center of the experience. The source is a development preview, not a released package.
 
 ## Contents
 
@@ -21,16 +23,21 @@ Crown & Gauge explores how a physical object can serve as the actual interface r
 
 ## Project status
 
-The collection has a target of **284 distinct components**, selected once from the requested 30–300 range. Four components currently exist in source. The gallery reflects the last verified GitHub Actions Pages deployment; the source count and the live count need not be equal while a run is pending. No target count has been presented as completed. The four current mechanisms are a quality pilot: they establish independent APIs and compare physical interactions before scaling. No public registry or production version has yet been published.
+The collection has a target of **284 distinct components**, selected once from the requested 30–300 range. Five components currently exist in source. The gallery reflects the last verified GitHub Actions Pages deployment; the source count and the live count need not be equal while a run is pending. No target count has been presented as completed. The five current mechanisms are a quality pilot: they establish independent APIs and compare physical interactions before scaling. No public registry or production version has yet been published.
 
 ## Interactive instruments
 
 | Instrument | Real application state | How to operate |
 | --- | --- | --- |
+| [Optic Bench](optic-bench/) | Discrete objective magnification and normalized two-axis image field | Rotate the three-objective turret, or select an objective; then drag the real pixels inside the circular optical field. |
 | [Movement Assembly Jig](movement-jig/) | Bounded integer representing the committed assembly layers, zero to three | Select or drag mainplate, bridge and rotor to the cradle in order. Invalid order is rejected; undo returns the most recent layer. |
 | [Crown Dial](crown-dial/) | Signed integer setting, minus twelve to plus twelve | Drag the actual brass crown or use the native range with keyboard arrows. Return to zero explicitly. |
 | [Escapement Latch](escapement-latch/) | Independent engaged/released Boolean | Operate a physical lever using the native switch. The active jewel reflects the state. |
 | [Jewel Tray](jewel-tray/) | Ordered set of selected part identifiers | Select or unselect the three independent components, seat them in the tray, or empty the tray. |
+
+### Optic Bench
+
+The optical instrument uses an original transparent ceramic-and-nickel housing, separate rotating turret and specimen cartridge, plus its own original macro image. The real pixels of the supplied image are magnified and panned within the registered circular aperture. State remains independent of rendering: magnification, x and y are configurable per instance and submitted through native form data. Use the [standalone demo](optic-bench/index.html), [API](optic-bench/API.md), [making-of](optic-bench/MAKING-OF.md) and [verification guide](optic-bench/TESTING.md). The component is not a calibrated physical microscope.
 
 ### Movement Assembly Jig
 
@@ -84,7 +91,7 @@ node tools/verify.cjs
 node tools/assemble.cjs
 ```
 
-The first checks actual registered components, required files and genuine WebP assets. The second assembles the static gallery under `_site`. GitHub Actions checks the source, runs browser interaction tests with pinned Playwright and Chromium on desktop and narrow screens, assembles the Pages artifact and deploys only after the verification job succeeds. The separate movement-pilot workflow also exercises the independent assembly component. See [Actions history](https://github.com/brajesh31-dev/crown-gauge-ui/actions) for the actual result of each run, including failures. [Testing guide](docs/TESTING.md) describes the checks and what they do not establish.
+The first checks actual registered components, required files and genuine WebP assets. The second assembles the static gallery under `_site`. GitHub Actions checks the source, runs browser interaction tests with pinned Playwright and Chromium on desktop and narrow screens, assembles the Pages artifact and deploys only after the verification job succeeds. Separate movement-pilot and optic-pilot workflows exercise the independent components. See [Actions history](https://github.com/brajesh31-dev/crown-gauge-ui/actions) for the actual result of each run, including failures. [Testing guide](docs/TESTING.md) describes the checks and what they do not establish.
 
 ## Packaging and artwork
 
@@ -95,6 +102,7 @@ npm pack ./crown-dial --offline --ignore-scripts
 npm pack ./escapement-latch --offline --ignore-scripts
 npm pack ./jewel-tray --offline --ignore-scripts
 npm pack ./movement-jig --offline --ignore-scripts
+npm pack ./optic-bench --offline --ignore-scripts
 ```
 
 These are archive development commands, not claims that public npm or GitHub Packages releases exist. The current local preview manifests remain private. A future public code-only release must explicitly separate code from artwork and verify its install contract.
