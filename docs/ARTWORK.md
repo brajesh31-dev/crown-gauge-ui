@@ -21,3 +21,14 @@ Original transparent generation created specifically for the three instruments. 
 | [movement-jig/art/fixture.webp](../movement-jig/art/fixture.webp) | `c0de68a14b4aaa7e3a1d83031a1dffd29c99de27cfda4a4d967a8f9a4f91c6d3` |
 | [movement-jig/art/mainplate.webp](../movement-jig/art/mainplate.webp) | `78fc803e8409d2240045a1ef7032f89dc611bc8f27321d50437c51cd3b48d068` |
 | [movement-jig/art/rotor.webp](../movement-jig/art/rotor.webp) | `40ecc12abb10aa17c4e94c50ba7db39d4d603974dd047f4126b8e6b5f445933b` |
+
+## Optic Bench (original contemporary optical instrument)
+
+Two independently generated original source renders: a transparent instrument/turret/cartridge atlas and a separate macro specimen. Cropped transparent layers preserve alpha; the specimen was converted and resized to 960 × 960 WebP. These are fictional visuals, not authentic branded products.
+
+| Asset | SHA-256 |
+|---|---|
+| bench.webp | `41beb2f81c173c219f689f90e979247bddbe00d7975526a13e250e30ca73a167` |
+| cartridge.webp | `550f5e9cabd7a6212fa34391f05a9ee6d73acc90070df5c830a18e7a9fc165c0` |
+| specimen.webp | `9685b379469103c5f854c29e955e7a76641a9211bf70e90e9087f6bbeafdd788` |
+| turret.webp | `0aef13bc539cf70a3de56ee14ed805a35c3d8875747620590c82584a3240f502` |
