@@ -11,7 +11,7 @@
 }
 *{box-sizing:border-box}
 .bench{display:grid;gap:10px}
-.machine{position:relative;aspect-ratio:1030/1024;width:min(100%,470px);margin:0 auto;isolation:isolate}
+.machine{position:relative;aspect-ratio:1030/1024;width:min(100%,var(--cg-optic-width,470px));margin:0 auto;isolation:isolate}
 .housing{position:absolute;width:100%;height:100%;inset:0;object-fit:contain;pointer-events:none;user-select:none}
 .viewer{
   position:absolute;left:26.7%;top:9.95%;width:35.05%;aspect-ratio:1;
