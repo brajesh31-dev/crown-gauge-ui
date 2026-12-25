@@ -23,6 +23,13 @@
       "name": "Jewel Tray",
       "entry": "jewel-tray/jewel-tray.js",
       "demo": "jewel-tray/index.html"
+    },
+    {
+      "slug": "movement-jig",
+      "tag": "cg-movement-jig",
+      "name": "Movement Assembly Jig",
+      "entry": "movement-jig/movement-jig.js",
+      "demo": "movement-jig/index.html"
     }
   ]
 }
