@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Original tactile precision-workshop interface controls by Brajesh Kumar. Real accessible state, product-rendered mechanisms and native custom elements.">
+<meta property="og:title" content="Crown &amp; Gauge UI — Instruments with intention">
+<meta property="og:description" content="A watchmaker's bench translated into reusable interactive web controls.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://brajesh31-dev.github.io/crown-gauge-ui/">
+<title>Crown &amp; Gauge UI — Instruments with intention</title>
+<link rel="stylesheet" href="gallery.css">
+<script type="module" src="crown-dial/crown-dial.js"></script>
+<script type="module" src="escapement-latch/escapement-latch.js"></script>
+<script type="module" src="jewel-tray/jewel-tray.js"></script>
+<script type="module" src="gallery.js"></script>
+</head>
+<body>
+<header class="mast"><a class="mark" href="./"><span class="monogram">C<span>&amp;</span>G</span><span>CROWN &amp; GAUGE<small>PRECISION WORKSHOP</small></span></a><nav><a href="#instruments">Instruments</a><a href="https://github.com/brajesh31-dev/crown-gauge-ui">Source ↗</a></nav></header>
+<main>
+<section class="hero"><div><p class="edition">COLLECTION 01 / HOROLOGY &amp; INSTRUMENT MAKING</p><h1>Instruments<br>with intention.</h1><p class="lede">A watchmaker’s bench, translated into working interface controls. Brass turns, levers settle, and parts click into place. Every gesture has a real value.</p><p class="credit">BRAJESH KUMAR · ORIGINAL WORKSHOP STUDIES</p></div><div class="hero-plate" aria-hidden="true"><img src="crown-dial/art/plate.webp" alt=""><img class="hero-crown" src="crown-dial/art/crown.webp" alt=""><span>FIG. 01 / THE FINE SETTING CROWN</span></div></section>
+<section class="catalog" id="instruments"><div class="catalog-head"><div><p class="edition">THE WORKBENCH</p><h2>Interactive specimens</h2></div><div class="count"><strong>03</strong><span>source controls<br>284 target</span></div></div>
+<div class="filter"><label for="search">Find an instrument</label><input type="search" id="search" placeholder="e.g. dial"><button id="reset" type="button">Clear search</button><output id="results" aria-live="polite">3 instruments</output></div>
+<article class="entry" data-search="crown dial rotary numeric range calibration"><header><p class="serial">01 &middot; ROTARY CONTROL</p><h3>Crown Dial</h3><p>Set a precise signed value. Turn the actual brass crown, or operate the native range.</p><a href="crown-dial/">Open instrument ↗</a><code>&lt;cg-crown-dial&gt;</code></header><div class="demo"><cg-crown-dial></cg-crown-dial></div></article>
+<article class="entry reversed" data-search="escapement latch toggle switch boolean"><header><p class="serial">02 &middot; LATCHED STATE</p><h3>Escapement Latch</h3><p>Activate the mechanical lever to engage or release your local preference.</p><a href="escapement-latch/">Open instrument ↗</a><code>&lt;cg-escapement-latch&gt;</code></header><div class="demo"><cg-escapement-latch></cg-escapement-latch></div></article>
+<article class="entry" data-search="jewel tray multi select checkbox parts ruby gear balance"><header><p class="serial">03 &middot; COMPONENT SELECTION</p><h3>Jewel Tray</h3><p>Seat and lift any combination of separately selected physical parts.</p><a href="jewel-tray/">Open instrument ↗</a><code>&lt;cg-jewel-tray&gt;</code></header><div class="demo"><cg-jewel-tray></cg-jewel-tray></div></article>
+<p class="empty" id="empty" hidden>No matching instrument.</p>
+</section>
+</main><footer><span>ORIGINAL SOFTWARE · DEVELOPMENT PREVIEW · NO EXTERNAL SERVICES</span><a href="https://github.com/brajesh31-dev/crown-gauge-ui">GitHub ↗</a></footer>
+</body></html>
