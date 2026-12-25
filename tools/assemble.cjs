@@ -1,0 +1,11 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path');
+const root=path.resolve(__dirname,'..'),out=path.join(root,'_site'),r=JSON.parse(fs.readFileSync(path.join(root,'registry.json'),'utf8'));
+fs.mkdirSync(out,{recursive:true});
+for(const f of ['index.html','gallery.css','gallery.js','README.md','LICENSE','NOTICE.md','registry.json'])fs.copyFileSync(path.join(root,f),path.join(out,f));
+for(const item of r.components)fs.cpSync(path.join(root,item.slug),path.join(out,item.slug),{recursive:true});
+const base='https://brajesh31-dev.github.io/crown-gauge-ui/';
+fs.writeFileSync(path.join(out,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+[base,...r.components.map(c=>base+c.slug+'/')].map(u=>'<url><loc>'+u+'</loc></url>').join('')+'</urlset>\n');
+fs.writeFileSync(path.join(out,'robots.txt'),'User-agent: *\nAllow: /\nSitemap: '+base+'sitemap.xml\n');
+fs.writeFileSync(path.join(out,'.nojekyll'),'');
+console.log('Assembled',r.components.length,'component routes');
