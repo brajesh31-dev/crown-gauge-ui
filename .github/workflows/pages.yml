@@ -26,6 +26,7 @@ jobs:
           export PLAYWRIGHT_MODULE="$RUNNER_TEMP/crown-browser/node_modules/playwright"
           node tools/browser.cjs
           node tools/test-movement.cjs
+          node tools/test-optic.cjs
       - name: Assemble preview artifact
         run: node tools/assemble.cjs
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf
