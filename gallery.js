@@ -1,0 +1,3 @@
+const input=document.querySelector('#search'),entries=[...document.querySelectorAll('.entry')],count=document.querySelector('#results'),empty=document.querySelector('#empty');
+const update=()=>{const query=input.value.trim().toLowerCase(),words=query.split(/\s+/).filter(Boolean);let shown=0;for(const item of entries){const match=words.every(word=>item.dataset.search.includes(word));item.hidden=!match;shown+=Number(match)}count.textContent=shown+' instrument'+(shown===1?'':'s');empty.hidden=shown!==0};
+input.addEventListener('input',update);document.querySelector('#reset').addEventListener('click',()=>{input.value='';update();input.focus()});
