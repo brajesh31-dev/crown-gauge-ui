@@ -1,0 +1,24 @@
+{
+  "name": "@brajesh31-dev/crown-gauge-escapement-latch",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "main": "escapement-latch.js",
+  "types": "types.d.ts",
+  "license": "MIT",
+  "description": "Boolean local preference. A separate lever pivots and one of the glass jewels lights.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brajesh31-dev/crown-gauge-ui.git",
+    "directory": "escapement-latch"
+  },
+  "files": [
+    "escapement-latch.js",
+    "escapement-latch.css",
+    "types.d.ts",
+    "README.md",
+    "API.md",
+    "LICENSE",
+    "art"
+  ]
+}
