@@ -7,7 +7,7 @@ const server=spawn('python3',['-m','http.server','8766','--bind','127.0.0.1'],{c
   const errors=[];p.on('pageerror',e=>errors.push(e.stack));p.on('response',r=>{if(r.status()>=400)errors.push(r.status()+' '+r.url())});
   try{
    await p.goto('http://127.0.0.1:8766/optic-bench/');
-   const bench=p.locator('cg-optic-bench'),viewer=bench.getByRole('button',{name:/Inspect specimen/}),turret=bench.getByRole('button',{name:/Change objective/});
+   const bench=p.locator('cg-optic-bench[name=inspection]'),viewer=bench.getByRole('button',{name:/Inspect specimen/}),turret=bench.getByRole('button',{name:/Change objective/});
    await p.waitForFunction(()=>{const e=document.querySelector('cg-optic-bench');return customElements.get('cg-optic-bench')&&e.shadowRoot&&[...e.shadowRoot.querySelectorAll('img')].every(img=>img.complete&&img.naturalWidth>0)&&getComputedStyle(e.shadowRoot.querySelector('.viewer')).position==='absolute'});
    assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
    assert.deepEqual(await bench.evaluate(e=>e.value),{magnification:2,x:50,y:50});
