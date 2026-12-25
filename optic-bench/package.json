@@ -1,0 +1,12 @@
+{
+  "name":"@brajesh31-dev/crown-gauge-optic-bench",
+  "version":"0.0.1",
+  "private":true,
+  "type":"module",
+  "main":"optic-bench.js",
+  "types":"types.d.ts",
+  "license":"MIT",
+  "description":"Tactile optical specimen pan and three-objective magnification interface.",
+  "repository":{"type":"git","url":"git+https://github.com/brajesh31-dev/crown-gauge-ui.git","directory":"optic-bench"},
+  "files":["optic-bench.js","optic-bench.css","types.d.ts","README.md","API.md","MAKING-OF.md","TESTING.md","LICENSE","art"]
+}
