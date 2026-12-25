@@ -1,0 +1,28 @@
+{
+  "name": "Crown & Gauge UI",
+  "target": 284,
+  "status": "source-development",
+  "components": [
+    {
+      "slug": "crown-dial",
+      "tag": "cg-crown-dial",
+      "name": "Crown Dial",
+      "entry": "crown-dial/crown-dial.js",
+      "demo": "crown-dial/index.html"
+    },
+    {
+      "slug": "escapement-latch",
+      "tag": "cg-escapement-latch",
+      "name": "Escapement Latch",
+      "entry": "escapement-latch/escapement-latch.js",
+      "demo": "escapement-latch/index.html"
+    },
+    {
+      "slug": "jewel-tray",
+      "tag": "cg-jewel-tray",
+      "name": "Jewel Tray",
+      "entry": "jewel-tray/jewel-tray.js",
+      "demo": "jewel-tray/index.html"
+    }
+  ]
+}
