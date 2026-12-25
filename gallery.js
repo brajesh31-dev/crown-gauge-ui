@@ -1,3 +1,8 @@
-const input=document.querySelector('#search'),entries=[...document.querySelectorAll('.entry')],count=document.querySelector('#results'),empty=document.querySelector('#empty');
-const update=()=>{const query=input.value.trim().toLowerCase(),words=query.split(/\s+/).filter(Boolean);let shown=0;for(const item of entries){const match=words.every(word=>item.dataset.search.includes(word));item.hidden=!match;shown+=Number(match)}count.textContent=shown+' instrument'+(shown===1?'':'s');empty.hidden=shown!==0};
-input.addEventListener('input',update);document.querySelector('#reset').addEventListener('click',()=>{input.value='';update();input.focus()});
+const input=document.querySelector('#search'),category=document.querySelector('#category'),entries=[...document.querySelectorAll('.entry')],count=document.querySelector('#results'),empty=document.querySelector('#empty');
+const update=()=>{
+  const query=input.value.trim().toLowerCase(),words=query.split(/\s+/).filter(Boolean),group=category.value;
+  let shown=0;for(const item of entries){const match=(group==='all'||item.dataset.category===group)&&words.every(word=>item.dataset.search.includes(word));item.hidden=!match;shown+=Number(match)}
+  count.textContent=shown+' of '+entries.length+' components';empty.hidden=shown!==0;
+};
+input.addEventListener('input',update);category.addEventListener('change',update);
+document.querySelector('#reset').addEventListener('click',()=>{input.value='';category.value='all';update();input.focus()});
