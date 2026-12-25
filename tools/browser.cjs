@@ -22,7 +22,7 @@ const root=path.resolve(__dirname,'..'),server=spawn('python3',['-m','http.serve
    await form.evaluate(f=>{f.querySelector('cg-crown-dial').value=99;f.querySelector('cg-escapement-latch').checked=false;f.querySelector('cg-jewel-tray').value=['balance','ruby','balance','nonexistent']});assert.deepEqual(await form.evaluate(f=>[...new FormData(f)]),[['setting','12'],['latch','released'],['parts','ruby'],['parts','balance']]);
    await form.evaluate(f=>f.reset());assert.deepEqual(await form.evaluate(f=>[...new FormData(f)]),[['setting','3'],['latch','engaged'],['parts','ruby']]);
    await form.evaluate(f=>f.querySelectorAll('cg-crown-dial,cg-escapement-latch,cg-jewel-tray').forEach(e=>e.disabled=true));assert.deepEqual(await form.evaluate(f=>[...new FormData(f)]),[]);
-   await form.evaluate(f=>f.remove());await p.locator('#search').fill('jewel');assert.equal(await p.locator('.entry:visible').count(),1);await p.locator('#reset').click();assert.equal(await p.locator('.entry:visible').count(),4);assert.deepEqual(errors,[]);
+   await form.evaluate(f=>f.remove());await p.locator('#search').fill('jewel');assert.equal(await p.locator('.entry:visible').count(),1);await p.locator('#reset').click();assert.equal(await p.locator('.entry:visible').count(),5);await p.locator('#category').selectOption('optics');assert.equal(await p.locator('.entry:visible').count(),1);assert.equal(await p.locator('.entry:visible h2').innerText(),'01 Optic Bench');await p.locator('#reset').click();assert.equal(await p.locator('.entry:visible').count(),5);assert.deepEqual(errors,[]);
    console.log('PASS value, pointer, keyboard, form, reset, disabled, art decode and gallery at',width,reducedMotion);
   }finally{await p.close()}
  }}finally{await browser.close()}
