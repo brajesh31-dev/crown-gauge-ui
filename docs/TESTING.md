@@ -8,7 +8,7 @@ Run `node tools/verify.cjs` from the repository root. The command verifies the a
 
 ## Browser checks in GitHub Actions
 
-The Pages workflow installs pinned Playwright 1.56.0 and the matching Chromium headless runtime in an isolated runner directory. It runs the two suites without executing package lifecycle scripts. The original three-control suite exercises:
+The Pages workflow installs pinned Playwright 1.56.0 and the matching Chromium headless runtime in an isolated runner directory. It runs the interactive suites without executing package lifecycle scripts. The original three-control suite exercises:
 
 - True numeric, Boolean and multiple selection values.
 - Keyboard input, actual pointer drag, selection changes and reset.
@@ -18,7 +18,7 @@ The Pages workflow installs pinned Playwright 1.56.0 and the matching Chromium h
 
 The independent movement assembly suite opens the actual standalone route and checks incorrect layer order, native keyboard selection, pointer drag to the receiving cradle, ordered installed identities, exact progress, undo, form data, reset, disabled and bounded assignments. It also checks decoded artwork and viewport overflow. The test asserts that the elevated arm does not overlap the surrounding component header.
 
-Both suites run at 1280, 390 and 320 pixels; the narrowest viewport uses reduced motion. The autonomous movement-pilot workflow additionally verifies the independent instrument without publishing a site.
+All standalone suites run at 1280, 390 and 320 pixels; the narrowest viewport uses reduced motion. The autonomous movement-pilot and optic-pilot workflows additionally verify their independent instruments without publishing a site. The optical checks exercise real image decoding, actual pointer pan, objective switching and rendered turret angle, keyboard field navigation, form data, reset, disabled behavior, independent instances and event payloads. The gallery checks both text and category filtering.
 
 ## Recorded test evidence
 
