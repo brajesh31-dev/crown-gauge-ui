@@ -5,6 +5,17 @@
   "description": "Original tactile watchmaker and instrument workshop web controls.",
   "type": "module",
   "license": "MIT",
-  "repository": {"type":"git","url":"git+https://github.com/brajesh31-dev/crown-gauge-ui.git"},
-  "files": ["README.md","LICENSE","NOTICE.md","crown-dial","escapement-latch","jewel-tray"]
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brajesh31-dev/crown-gauge-ui.git"
+  },
+  "files": [
+    "README.md",
+    "LICENSE",
+    "NOTICE.md",
+    "crown-dial",
+    "escapement-latch",
+    "jewel-tray",
+    "movement-jig"
+  ]
 }
