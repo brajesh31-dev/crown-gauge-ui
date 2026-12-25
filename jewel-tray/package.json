@@ -1,0 +1,24 @@
+{
+  "name": "@brajesh31-dev/crown-gauge-jewel-tray",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "main": "jewel-tray.js",
+  "types": "types.d.ts",
+  "license": "MIT",
+  "description": "Independent multi-select of ruby, gear and balance. Each actual part moves into its assigned physical recess.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brajesh31-dev/crown-gauge-ui.git",
+    "directory": "jewel-tray"
+  },
+  "files": [
+    "jewel-tray.js",
+    "jewel-tray.css",
+    "types.d.ts",
+    "README.md",
+    "API.md",
+    "LICENSE",
+    "art"
+  ]
+}
