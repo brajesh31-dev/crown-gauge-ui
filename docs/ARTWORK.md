@@ -15,3 +15,9 @@ Original transparent generation created specifically for the three instruments. 
 | [jewel-tray/art/gear.webp](../jewel-tray/art/gear.webp) | `7e402c678c968796e22a89cebc6a77eaa47ea5b9e4f9202dec439f800d70f2ca` |
 | [jewel-tray/art/ruby.webp](../jewel-tray/art/ruby.webp) | `659d699eb3cfe4404a787baca5b0bca14e95624daf6488d21a51e560fee6eddf` |
 | [jewel-tray/art/tray.webp](../jewel-tray/art/tray.webp) | `7249cc80e92f6dd4dd3504b2d082ec05bede81281ab8f6c941679e0c4f04df12` |
+| [movement-jig/art/arm.webp](../movement-jig/art/arm.webp) | `f98c66cadd33b527a4b4558d1f32b9d39db72d099a177b665ca89fe93cab2346` |
+| [movement-jig/art/bridge.webp](../movement-jig/art/bridge.webp) | `00d91ea4a1a9e83731973f879451ec0f08717ecc6be860edcb3cb4dfabea9401` |
+| [movement-jig/art/carrier.webp](../movement-jig/art/carrier.webp) | `0e34c2c1d0eb87cb47cb079a2132bfe44d8eef7cc8b9486dd658d127e698d61b` |
+| [movement-jig/art/fixture.webp](../movement-jig/art/fixture.webp) | `c0de68a14b4aaa7e3a1d83031a1dffd29c99de27cfda4a4d967a8f9a4f91c6d3` |
+| [movement-jig/art/mainplate.webp](../movement-jig/art/mainplate.webp) | `78fc803e8409d2240045a1ef7032f89dc611bc8f27321d50437c51cd3b48d068` |
+| [movement-jig/art/rotor.webp](../movement-jig/art/rotor.webp) | `40ecc12abb10aa17c4e94c50ba7db39d4d603974dd047f4126b8e6b5f445933b` |
