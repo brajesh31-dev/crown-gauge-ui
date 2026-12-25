@@ -30,6 +30,13 @@
       "name": "Movement Assembly Jig",
       "entry": "movement-jig/movement-jig.js",
       "demo": "movement-jig/index.html"
+    },
+    {
+      "slug": "optic-bench",
+      "tag": "cg-optic-bench",
+      "name": "Optic Bench",
+      "entry": "optic-bench/optic-bench.js",
+      "demo": "optic-bench/index.html"
     }
   ]
 }
