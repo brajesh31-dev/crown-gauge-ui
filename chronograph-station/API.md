@@ -18,3 +18,22 @@ Milliseconds are quantized to 10 ms, bounded to 35,999,990 ms. The needle rotate
 
 The component dispatches bubbling composed input and change with an independent snapshot of actual state after accepted operations. No events for rendering-only frames or rejected operations. Disabled state and detachment safely stop the animation loop. Form reset restores its attribute default, and native form state restoration restores a paused snapshot. This avoids a surprising background timer after navigation.
 
+## Integration: local stopwatch lifecycle
+
+```html
+<script type="module" src="./chronograph-station/standalone.js"></script>
+<form id="timing">
+  <cg-chronograph-station name="duration" elapsed="0"></cg-chronograph-station>
+</form>
+```
+
+```js
+await customElements.whenDefined('cg-chronograph-station');
+const form = document.querySelector('#timing');
+const timer = form.querySelector('cg-chronograph-station');
+timer.value = {elapsed:12000,running:false,laps:[{total:8000,split:8000}]};
+timer.addEventListener('change', ({detail}) => console.log(detail));
+console.log(JSON.parse(new FormData(form).get('duration')));
+```
+
+The host may explicitly call start(), pause(), lap() or reset(); check the Boolean return to distinguish an accepted command from a rejected one. These commands emit the documented events when accepted. Setting a snapshot remains silent and paused; lap split values derive from cumulative totals. The internal clock uses performance.now and animation frames only for rendering; a brief page suspension should not be modeled as frame counts. Native form data is updated with painted snapshots; when the exact current elapsed value matters, read elapsed or value directly. Disable or remove the instance to stop the ongoing loop. Do not infer a trusted timestamp or employee duration log from a browser timer. Keep button names and visible focus intact. See [test guide](TESTING.md), [making-of](MAKING-OF.md), [integration](../docs/INTEGRATION.md).
