@@ -7,14 +7,14 @@
       "slug": "crown-dial",
       "tag": "cg-crown-dial",
       "name": "Crown Dial",
-      "entry": "crown-dial/crown-dial.js",
+      "entry": "crown-dial/standalone.js",
       "demo": "crown-dial/index.html"
     },
     {
       "slug": "escapement-latch",
       "tag": "cg-escapement-latch",
       "name": "Escapement Latch",
-      "entry": "escapement-latch/escapement-latch.js",
+      "entry": "escapement-latch/standalone.js",
       "demo": "escapement-latch/index.html"
     },
     {
