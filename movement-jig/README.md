@@ -7,7 +7,7 @@ A three-stage ordered local item placement control built from six original three
 ## Integration
 
 ```html
-<script type="module" src="./movement-jig/movement-jig.js"></script>
+<script type="module" src="./movement-jig/standalone.js"></script>
 <form><cg-movement-jig name="layers" value="0"></cg-movement-jig></form>
 ```
 
