@@ -25,7 +25,7 @@ Crown & Gauge explores how a physical object can serve as the actual interface r
 
 ## Project status
 
-The collection has a target of **284 distinct components**, selected once from the requested 30–300 range. Five components currently exist in source. The gallery reflects the last verified GitHub Actions Pages deployment; the source count and the live count need not be equal while a run is pending. No target count has been presented as completed. The five current mechanisms are a quality pilot: they establish independent APIs and compare physical interactions before scaling. No public registry or production version has yet been published.
+The collection has a target of **284 distinct components**, selected once from the requested 30–300 range. Six components currently exist in source. The gallery reflects the last verified GitHub Actions Pages deployment; the source count and the live count need not be equal while a run is pending. No target count has been presented as completed. The first five established the Instrument Room visual direction; the collection now expands with individually modeled controls. No public registry or production version has yet been published.
 
 ## Interactive instruments
 
@@ -36,6 +36,13 @@ The collection has a target of **284 distinct components**, selected once from t
 | [Crown Dial](crown-dial/) | Signed integer setting, minus twelve to plus twelve | Drag the actual brass crown or use the native range with keyboard arrows. Return to zero explicitly. |
 | [Escapement Latch](escapement-latch/) | Independent engaged/released Boolean | Operate a physical lever using the native switch. The active jewel reflects the state. |
 | [Jewel Tray](jewel-tray/) | Ordered set of selected part identifiers | Select or unselect the three independent components, seat them in the tray, or empty the tray. |
+| [Micrometer Bench](micrometer-bench/) | Constrained spindle opening with specimen and held reading | Select a sample, drag the thimble to contact, and hold the measurement. |
+
+### Micrometer Bench
+
+![Original enamel micrometer frame](micrometer-bench/art/frame.webp)
+
+This new dimensional-measurement control moves its separately illustrated nickel spindle along the actual measuring axis. Three specimen thicknesses impose a real travel limit; contact enables a deliberate hold action. See the [API](micrometer-bench/API.md) and [verification plan](micrometer-bench/TESTING.md). This is a fictional measurement model, not a calibrated instrument.
 
 ### Optic Bench
 
