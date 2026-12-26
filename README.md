@@ -1,8 +1,10 @@
 # Crown & Gauge UI
 
-**Objects that respond.** Original tactile precision-workshop controls by Brajesh Kumar.
+**The instrument room.** Original tactile precision-workshop controls by Brajesh Kumar.
 
-[Interactive gallery](https://brajesh31-dev.github.io/crown-gauge-ui/) · [Source](https://github.com/brajesh31-dev/crown-gauge-ui) · [Deployment checks](https://github.com/brajesh31-dev/crown-gauge-ui/actions) · [Design architecture](docs/DESIGN.md) · [Artwork provenance](docs/ARTWORK.md)
+[Interactive gallery](https://brajesh31-dev.github.io/crown-gauge-ui/) · [Source](https://github.com/brajesh31-dev/crown-gauge-ui) · [Deployment checks](https://github.com/brajesh31-dev/crown-gauge-ui/actions) · [Design architecture](docs/DESIGN.md) · [Gallery visual identity](docs/GALLERY-DESIGN.md) · [Artwork provenance](docs/ARTWORK.md)
+
+![Original precision workbench field study](gallery-art/precision-workbench.webp)
 
 ![Original contemporary optical instrument](optic-bench/art/bench.webp)
 
