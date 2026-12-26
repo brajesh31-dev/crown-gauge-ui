@@ -7,7 +7,7 @@ for(const slug of process.argv.slice(2)){
  const map=Object.fromEntries(files.map(f=>[f.slice(0,-5),'data:image/webp;base64,'+fs.readFileSync(path.join(dir,'art',f)).toString('base64')]));
  let js=fs.readFileSync(path.join(dir,slug+'.js'),'utf8');
  const assetLine=js.split('\n')[0];
- assert.match(assetLine,/const (asset|file)=/);const name=assetLine.match(/const (asset|file)=/)[1];
+ assert.match(assetLine,/^const (asset|file|src|art|img)\s*=/);const name=assetLine.match(/^const (asset|file|src|art|img)\s*=/)[1];
  js=js.replace(assetLine,'const images=Object.freeze('+JSON.stringify(map)+');\nconst '+name+'=name=>images[name];');
  const styleTag='<link rel="stylesheet" href="${new URL(\'./'+slug+'.css\',import.meta.url)}">';
  assert.ok(js.includes(styleTag));js=js.replace(styleTag,'<style>'+css.replaceAll('`','\\`').replaceAll('${','\\${')+'</style>');
