@@ -78,13 +78,13 @@ Open the root gallery on localhost:8000, or use the individual instrument folder
 For a project that copies the component directory intact, register the element once and use the tag with standard form attributes:
 
 ```html
-<script type="module" src="./movement-jig/movement-jig.js"></script>
+<script type="module" src="./movement-jig/standalone.js"></script>
 <form>
   <cg-movement-jig name="layers" value="0"></cg-movement-jig>
 </form>
 ```
 
-Keep the component's stylesheet and `art/` folder alongside its JavaScript when copying a development demo. Module-relative paths allow another deployment subdirectory without hard-coded absolute site paths.
+The standalone browser entry `standalone.js` embeds its stylesheet and original default artwork in each independent module. The separate readable source files remain for maintainers. Module-relative paths in the editable source allow another deployment subdirectory without hard-coded absolute site paths.
 
 ### Independent APIs
 
