@@ -44,6 +44,13 @@
       "name": "Micrometer Bench",
       "entry": "micrometer-bench/standalone.js",
       "demo": "micrometer-bench/index.html"
+    },
+    {
+      "slug": "chronograph-station",
+      "tag": "cg-chronograph-station",
+      "name": "Chronograph Station",
+      "entry": "chronograph-station/standalone.js",
+      "demo": "chronograph-station/index.html"
     }
   ]
 }
