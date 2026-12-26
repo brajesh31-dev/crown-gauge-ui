@@ -63,3 +63,37 @@ The distribution checker regenerates each standalone, compares hashes, verifies 
 7. Report failures and pending user approval explicitly. Never claim the original target has been reached when only nine controls exist.
 
 For the application's integration model see [native forms](INTEGRATION.md), [accessibility](ACCESSIBILITY.md), [security reporting](../SECURITY.md), and the [source license](../LICENSE).
+
+## Scoped preview delivery matrix (v0.0.1)
+
+The project maintains private development manifests; a separate verified archive builder creates the registry manifests. The umbrella contains nine subpath exports, and individual previews contain one root export. Each archive embeds only the already verified original artwork required for its standalone controls, with the separate notice. Build and archive checks run in a read-only workflow; publication is a distinct manually dispatched workflow requiring the exact successful Pages, handbook, standalone integrity and archive-verification revision.
+
+| Control | Personal npm stage name | Organization npm / GitHub Packages name | GitHub release tag |
+| --- | --- | --- | --- |
+| Umbrella | `@brajesh31/crown-gauge-ui` | `@brajesh31-dev/crown-gauge-ui` | `v0.0.1` |
+| Crown Dial | `@brajesh31/crown-gauge-crown-dial` | `@brajesh31-dev/crown-gauge-crown-dial` | `crown-dial-v0.0.1` |
+| Escapement Latch | `@brajesh31/crown-gauge-escapement-latch` | `@brajesh31-dev/crown-gauge-escapement-latch` | `escapement-latch-v0.0.1` |
+| Jewel Tray | `@brajesh31/crown-gauge-jewel-tray` | `@brajesh31-dev/crown-gauge-jewel-tray` | `jewel-tray-v0.0.1` |
+| Movement Assembly Jig | `@brajesh31/crown-gauge-movement-jig` | `@brajesh31-dev/crown-gauge-movement-jig` | `movement-jig-v0.0.1` |
+| Optic Bench | `@brajesh31/crown-gauge-optic-bench` | `@brajesh31-dev/crown-gauge-optic-bench` | `optic-bench-v0.0.1` |
+| Micrometer Bench | `@brajesh31/crown-gauge-micrometer-bench` | `@brajesh31-dev/crown-gauge-micrometer-bench` | `micrometer-bench-v0.0.1` |
+| Chronograph Station | `@brajesh31/crown-gauge-chronograph-station` | `@brajesh31-dev/crown-gauge-chronograph-station` | `chronograph-station-v0.0.1` |
+| Balance Station | `@brajesh31/crown-gauge-balance-station` | `@brajesh31-dev/crown-gauge-balance-station` | `balance-station-v0.0.1` |
+| Trace Recorder | `@brajesh31/crown-gauge-trace-recorder` | `@brajesh31-dev/crown-gauge-trace-recorder` | `trace-recorder-v0.0.1` |
+
+All names above are planned targets until the actual registry entry and release tag have been independently verified. An npm stage is not an ordinary installable version until the maintainer independently approves the stage. No direct public npm publish is part of this release sequence. After owner approval, a consumer may install an individual package using its exact verified name and version; the public GitHub-backed CDN route remains separate. For an umbrella consumer, import the desired slug as its corresponding package subpath, rather than importing all controls at once.
+
+```mermaid
+flowchart TD
+    A[Exact main commit] --> B[Standalone and browser tests]
+    A --> C[Handbook and archive inventory]
+    B --> D[Verified Pages]
+    C --> D
+    D --> E[GitHub umbrella and independent previews]
+    C --> F[Personal and organization npm stages]
+    F --> G[Separate owner approval]
+    G --> H[Public npm version and npm CDN]
+    A --> I[Immutable GitHub-backed CDN]
+```
+
+The evidence file records the exact source revision, per-file hashes, archive inventory and embedded original artwork provenance. The archive checker opens the actual tarball and compares the actual bytes against the evidence rather than trusting only a package manifest.
