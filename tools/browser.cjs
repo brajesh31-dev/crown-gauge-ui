@@ -11,6 +11,9 @@ const root=path.resolve(__dirname,'..'),server=spawn('python3',['-m','http.serve
    // All original mechanism parts must decode, not merely have paths.
    await p.waitForFunction(()=>['cg-crown-dial','cg-escapement-latch','cg-jewel-tray'].every(tag=>[...document.querySelector(tag).shadowRoot.querySelectorAll('img')].every(img=>img.complete&&img.naturalWidth>0)));
    assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,'gallery overflow');
+   await p.waitForFunction(()=>['cg-optic-bench','cg-movement-jig'].every(tag=>customElements.get(tag)&&[...document.querySelector(tag).shadowRoot.querySelectorAll('img')].every(img=>img.complete&&img.naturalWidth>0)));
+   await p.waitForFunction(()=>getComputedStyle(document.querySelector('cg-optic-bench').shadowRoot.querySelector('.viewer')).position==='absolute'&&getComputedStyle(document.querySelector('cg-movement-jig').shadowRoot.querySelector('.scene')).position==='relative');
+   assert.equal(await p.evaluate(()=>['cg-optic-bench','cg-movement-jig'].every(tag=>document.querySelector(tag).getBoundingClientRect().width>=220)),true,'Both product exhibits retain usable width');
    const dial=p.locator('cg-crown-dial'),range=dial.getByRole('slider');await range.focus();await range.press('ArrowRight');assert.equal(await dial.evaluate(e=>e.value),1);assert.equal(await dial.locator('output').innerText(),'+'+1+' clicks');assert.equal(await dial.locator('.face').evaluate(e=>e.style.getPropertyValue('--turn')),'11deg');
    const rotor=dial.locator('.rotor'),box=await rotor.boundingBox();await p.mouse.move(box.x+box.width/2,box.y+box.height/2);await p.mouse.down();await p.mouse.move(box.x+box.width/2+36,box.y+box.height/2,{steps:4});await p.mouse.up();assert.equal(await dial.evaluate(e=>e.value),5);
    await dial.getByRole('button',{name:'Return to zero'}).click();assert.equal(await dial.evaluate(e=>e.value),0);
