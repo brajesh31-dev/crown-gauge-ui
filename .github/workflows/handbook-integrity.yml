@@ -1,0 +1,23 @@
+name: Verify consumer handbook and component contracts
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: crown-handbook-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  guide-integrity:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Checkout exact source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Check consumer guide inventory and Markdown links
+        run: node tools/verify-guides.cjs
