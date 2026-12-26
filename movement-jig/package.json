@@ -1,12 +1,27 @@
 {
- "name":"@brajesh31-dev/crown-gauge-movement-jig",
- "version":"0.0.1",
- "private":true,
- "type":"module",
- "main":"movement-jig.js",
- "types":"types.d.ts",
- "license":"MIT",
- "description":"Ordered reversible movement-assembly interface with six original composable visual layers.",
- "repository":{"type":"git","url":"git+https://github.com/brajesh31-dev/crown-gauge-ui.git","directory":"movement-jig"},
- "files":["movement-jig.js","movement-jig.css","types.d.ts","README.md","API.md","MAKING-OF.md","TESTING.md","LICENSE","art"]
+  "name": "@brajesh31-dev/crown-gauge-movement-jig",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "main": "standalone.js",
+  "types": "types.d.ts",
+  "license": "MIT",
+  "description": "Ordered reversible movement-assembly interface with six original composable visual layers.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brajesh31-dev/crown-gauge-ui.git",
+    "directory": "movement-jig"
+  },
+  "files": [
+    "movement-jig.js",
+    "movement-jig.css",
+    "types.d.ts",
+    "README.md",
+    "API.md",
+    "MAKING-OF.md",
+    "TESTING.md",
+    "LICENSE",
+    "art",
+    "standalone.js"
+  ]
 }
