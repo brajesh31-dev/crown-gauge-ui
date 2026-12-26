@@ -24,6 +24,7 @@ Crown & Gauge explores how a physical object can serve as the actual interface r
 - [Visual design and motion](#visual-design-and-motion)
 - [Verification and deployment](#verification-and-deployment)
 - [Packaging and artwork](#packaging-and-artwork)
+- [Verified v0.0.1 preview distribution](#verified-v001-preview-distribution)
 - [Contributing](#contributing)
 
 ## Project status
@@ -232,6 +233,28 @@ npm pack ./trace-recorder --offline --ignore-scripts
 These are archive development commands, not claims that public npm or GitHub Packages releases exist. The current local preview manifests remain private. The standalone files embed actual original artwork. An archive using those complete files is art-bearing; any separate package publication must accurately preserve the applicable artwork notice and authorization, verify the exact archive and install contract, and distinguish staged from public versions. A package archive dry-run is not publication. The [distribution guide](docs/DISTRIBUTION.md) documents source, CDN, Pages, Packages, Releases and npm as independent delivery routes.
 
 The [MIT license](LICENSE) applies to original software. The original generated images are separately described in [NOTICE](NOTICE.md) and the [artwork inventory](docs/ARTWORK.md); the software license does not grant additional rights in artwork or unrelated assets. No external brand, music or copied product media is included.
+
+## Verified v0.0.1 preview distribution
+
+The umbrella library and nine individual controls have distinct public GitHub Packages and [named preview releases](https://github.com/brajesh31-dev/crown-gauge-ui/releases). The release workflow verified the actual archives and separately preserved the original embedded illustration notice. Each release contains an independently checked archive, evidence inventory and SHA-256 checksum. [Public package inventory](https://github.com/brajesh31-dev?tab=packages&repo_name=crown-gauge-ui).
+
+| Delivery route | Verified result |
+| --- | --- |
+| GitHub Pages | Nine original interactive controls, browser tests and hosted deployment passed |
+| GitHub Packages | Ten public v0.0.1 packages: one umbrella, nine individual |
+| GitHub Releases | Ten v0.0.1 preview tags; each has archive, hash, evidence |
+| npm personal / organization | 20 submitted and hash-verified stage records; registry validation and separate owner approval required; not yet public npm versions |
+| GitHub-backed jsDelivr | Nine immutable standalone modules matched byte-for-byte |
+| npm-backed jsDelivr | Available only after the corresponding npm stage is approved and published |
+
+Use the [delivery matrix](docs/DISTRIBUTION.md#scoped-preview-delivery-matrix-v001) to locate the individual scope names, tags and installation guidance. Public GitHub Packages has its own registry access requirements; the npm stages are not yet publicly installable. Examples include:
+
+~~~sh
+npm install --registry=https://npm.pkg.github.com @brajesh31-dev/crown-gauge-crown-dial@0.0.1
+npm install --registry=https://npm.pkg.github.com @brajesh31-dev/crown-gauge-ui@0.0.1
+~~~
+
+Individual consumer: `import "@brajesh31-dev/crown-gauge-crown-dial";`. Umbrella consumer: `import "@brajesh31-dev/crown-gauge-ui/crown-dial";`. Other slugs follow the documented matrix. The pinned direct standalone path for Crown Dial is [immutable jsDelivr source](https://cdn.jsdelivr.net/gh/brajesh31-dev/crown-gauge-ui@fcba34cecaf856ff17bda47fef9b5503da38bff5/crown-dial/standalone.js). MIT covers original software only; embedded original illustration layers remain under the separate artwork notice.
 
 ## Contributing
 
