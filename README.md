@@ -25,7 +25,7 @@ Crown & Gauge explores how a physical object can serve as the actual interface r
 
 ## Project status
 
-The collection has a target of **284 distinct components**, selected once from the requested 30–300 range. Eight components currently exist in source. The gallery reflects the last verified GitHub Actions Pages deployment; the source count and the live count need not be equal while a run is pending. No target count has been presented as completed. The first five established the Instrument Room visual direction; the collection now expands with individually modeled controls. No public registry or production version has yet been published.
+The collection has a target of **284 distinct components**, selected once from the requested 30–300 range. Nine components currently exist in source. The gallery reflects the last verified GitHub Actions Pages deployment; the source count and the live count need not be equal while a run is pending. No target count has been presented as completed. The first five established the Instrument Room visual direction; the collection now expands with individually modeled controls. No public registry or production version has yet been published.
 
 ## Interactive instruments
 
@@ -39,6 +39,13 @@ The collection has a target of **284 distinct components**, selected once from t
 | [Micrometer Bench](micrometer-bench/) | Constrained spindle opening with specimen and held reading | Select a sample, drag the thimble to contact, and hold the measurement. |
 | [Chronograph Station](chronograph-station/) | Monotonic elapsed time, paused/running state and lap splits | The photographed top and side pushers start, pause and record splits; the needle responds to real elapsed time. |
 | [Balance Station](balance-station/) | Disjoint mass placements with actual left and right totals | Drag a known mass or use direct native assignments; the physical beam tilts by the derived difference. |
+| [Trace Recorder](trace-recorder/) | Native sample index and reading derived from caller-owned local data | Turn the paper feed to scroll a real trace and inspect a selected sample. |
+
+### Trace Recorder
+
+![Original precision strip recorder](trace-recorder/art/recorder.webp)
+
+A local data cursor with a genuinely plotted paper trace and independently rotating paper feed. A fixed inspection line tracks the selected data point. It exposes native form state, configurable samples, bounds and empty state. See the [API](trace-recorder/API.md), [making-of](trace-recorder/MAKING-OF.md) and [test guide](trace-recorder/TESTING.md).
 
 ### Balance Station
 
