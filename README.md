@@ -37,7 +37,6 @@ The collection has a target of **284 distinct components**, selected once from t
 | [Escapement Latch](escapement-latch/) | Independent engaged/released Boolean | Operate a physical lever using the native switch. The active jewel reflects the state. |
 | [Jewel Tray](jewel-tray/) | Ordered set of selected part identifiers | Select or unselect the three independent components, seat them in the tray, or empty the tray. |
 | [Micrometer Bench](micrometer-bench/) | Constrained spindle opening with specimen and held reading | Select a sample, drag the thimble to contact, and hold the measurement. |
-
 | [Chronograph Station](chronograph-station/) | Monotonic elapsed time, paused/running state and lap splits | The photographed top and side pushers start, pause and record splits; the needle responds to real elapsed time. |
 
 ### Chronograph Station
