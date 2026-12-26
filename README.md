@@ -25,7 +25,7 @@ Crown & Gauge explores how a physical object can serve as the actual interface r
 
 ## Project status
 
-The collection has a target of **284 distinct components**, selected once from the requested 30–300 range. Seven components currently exist in source. The gallery reflects the last verified GitHub Actions Pages deployment; the source count and the live count need not be equal while a run is pending. No target count has been presented as completed. The first five established the Instrument Room visual direction; the collection now expands with individually modeled controls. No public registry or production version has yet been published.
+The collection has a target of **284 distinct components**, selected once from the requested 30–300 range. Eight components currently exist in source. The gallery reflects the last verified GitHub Actions Pages deployment; the source count and the live count need not be equal while a run is pending. No target count has been presented as completed. The first five established the Instrument Room visual direction; the collection now expands with individually modeled controls. No public registry or production version has yet been published.
 
 ## Interactive instruments
 
@@ -38,6 +38,13 @@ The collection has a target of **284 distinct components**, selected once from t
 | [Jewel Tray](jewel-tray/) | Ordered set of selected part identifiers | Select or unselect the three independent components, seat them in the tray, or empty the tray. |
 | [Micrometer Bench](micrometer-bench/) | Constrained spindle opening with specimen and held reading | Select a sample, drag the thimble to contact, and hold the measurement. |
 | [Chronograph Station](chronograph-station/) | Monotonic elapsed time, paused/running state and lap splits | The photographed top and side pushers start, pause and record splits; the needle responds to real elapsed time. |
+| [Balance Station](balance-station/) | Disjoint mass placements with actual left and right totals | Drag a known mass or use direct native assignments; the physical beam tilts by the derived difference. |
+
+### Balance Station
+
+![Original scale pedestal](balance-station/art/base.webp)
+
+A genuinely weighted allocation input: four mass identities can move to either scale pan or the bench tray. A shared value drives beam and pan geometry. See the [API](balance-station/API.md), [making-of](balance-station/MAKING-OF.md), and [test plan](balance-station/TESTING.md). Like the other original instrument interfaces it models a fictional local value, not real equipment.
 
 ### Chronograph Station
 
