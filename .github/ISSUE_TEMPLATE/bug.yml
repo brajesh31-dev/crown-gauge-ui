@@ -1,0 +1,45 @@
+name: Component defect
+description: Report a reproducible problem with a Crown & Gauge control.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: input
+    id: component
+    attributes:
+      label: Control name and version or commit
+      placeholder: Micrometer Bench, main commit…
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal reproduction
+      description: Describe the standalone module import, initial attributes and steps. Do not include secrets or confidential data.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected actual state, event or form value
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: What actually happened
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Browser, device width, reduced motion, input method
+    validations:
+      required: true
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Before submission
+      options:
+        - label: I checked the independent demo as well as my embedding, when applicable.
+        - label: This issue contains no sensitive data or third-party copyrighted assets.
+          required: true
