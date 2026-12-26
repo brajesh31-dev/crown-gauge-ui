@@ -58,6 +58,13 @@
       "name": "Balance Station",
       "entry": "balance-station/standalone.js",
       "demo": "balance-station/index.html"
+    },
+    {
+      "slug": "trace-recorder",
+      "tag": "cg-trace-recorder",
+      "name": "Trace Recorder",
+      "entry": "trace-recorder/standalone.js",
+      "demo": "trace-recorder/index.html"
     }
   ]
 }
