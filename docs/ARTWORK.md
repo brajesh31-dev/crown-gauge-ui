@@ -40,3 +40,13 @@ The original workshop photograph-style hero was generated specifically as an atm
 | Asset | SHA-256 |
 |---|---|
 | `gallery-art/precision-workbench.webp` | `963d9cb3e33a3e6d9ddcf82fa2fbb035a0244a09951145314c2517a2088513ce` |
+
+## Micrometer Bench
+
+Three original independently cropped alpha-connected assets generated for this simulated measuring instrument. No reference repository or third-party product artwork is used.
+
+| Asset | SHA-256 |
+|---|---|
+| micrometer-bench/art/frame.webp | `d443a8a8c1bf3db210e50c21f1c4f719115eda0ba26885069d650567ff7b8dec` |
+| micrometer-bench/art/spindle.webp | `dadf6229f90dc344344272eeec3b39445c345c73ca0caa65680e2d13f94164cd` |
+| micrometer-bench/art/shim.webp | `6878661a31cddfffeddca0f151dc3f7f6ec5d8fdf74facf81d0d709452fbe462` |
