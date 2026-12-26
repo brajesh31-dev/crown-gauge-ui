@@ -13,3 +13,7 @@ main,.mast,.global-footer{width:min(1180px,calc(100% - 68px));margin:auto}
 @media(max-width:750px){main,.mast,.global-footer{width:calc(100% - 36px)}.exhibits{grid-template-columns:1fr;gap:17px}.hero-meta{display:block}.author{display:none}.filter{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto}.filter output{grid-column:1/-1;margin:0}.mast nav{gap:11px}.mast nav a{font-size:11px}.mark{gap:7px}.monogram{scale:.85;transform-origin:left center}.entry header{min-height:0;padding-bottom:4px}}
 @media(max-width:370px){main,.mast,.global-footer{width:calc(100% - 24px)}.mast{gap:9px;flex-wrap:wrap}.filter{gap:8px}.filter input,.filter select,.filter button{padding:8px 7px;font-size:12px}.entry h2{font-size:25px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+/* The specimen and its real controls should fit together in a compact exhibit. */
+cg-optic-bench{--cg-optic-width:410px}
+cg-movement-jig{--cg-panel-bg:#e1e8e9;--cg-panel-rule:#aebfc4;--cg-panel-ink:#006b70;--cg-panel-muted:#486068;--cg-panel-shadow:#c4d0d2}
