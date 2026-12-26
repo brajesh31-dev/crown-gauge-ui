@@ -3,7 +3,7 @@
   "version": "0.0.1",
   "private": true,
   "type": "module",
-  "main": "jewel-tray.js",
+  "main": "standalone.js",
   "types": "types.d.ts",
   "license": "MIT",
   "description": "Independent multi-select of ruby, gear and balance. Each actual part moves into its assigned physical recess.",
@@ -19,6 +19,7 @@
     "README.md",
     "API.md",
     "LICENSE",
-    "art"
+    "art",
+    "standalone.js"
   ]
 }
