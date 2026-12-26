@@ -23,3 +23,25 @@ Specimen dimensions are fixed fictional values: empty 0, shim 1.25, spacer 2.80,
 
 Use the held reading as a deliberate selection in a prototype, not as proof of actual sensor accuracy. You can validate a form by inspecting its `captured` key, or require a specimen before accepting a reading. The interface does not contact any external service, store persistent data, or control equipment.
 
+## Integration: separate held reading from an opening
+
+```html
+<script type="module" src="./micrometer-bench/standalone.js"></script>
+<form id="measurement">
+  <cg-micrometer-bench name="reading" specimen="shim" gap="10"></cg-micrometer-bench>
+</form>
+```
+
+```js
+await customElements.whenDefined('cg-micrometer-bench');
+const form = document.querySelector('#measurement');
+const mic = form.querySelector('cg-micrometer-bench');
+mic.value = {specimen:'shim',gap:0,captured:null};
+console.log(mic.value.gap); // 1.25, minimum for the shim
+mic.addEventListener('change', ({detail}) => {
+  if (detail.captured !== null) console.log('Held model value', detail.captured);
+});
+console.log(JSON.parse(new FormData(form).get('reading')));
+```
+
+Contact is a boundary of the model, not an external sensor: values cannot pass through a specimen. A host should read captured explicitly and distinguish a current moving opening from a committed held reading. Changing specimen clears the capture; restoring a state with a nonmatching specimen or wrong reading cannot manufacture a valid held reading. Use Tab, the native range and the real capture button for keyboard operation. The range and readout are essential, not incidental gallery labels. Review [test guide](TESTING.md), [making-of](MAKING-OF.md), [native integration](../docs/INTEGRATION.md).
