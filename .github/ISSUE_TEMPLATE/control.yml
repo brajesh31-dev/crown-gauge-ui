@@ -1,0 +1,40 @@
+name: Propose an original interactive instrument
+description: Suggest a distinct single-file control, not a decorative variant.
+title: "[Control]: "
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Proposed mechanism name
+    validations:
+      required: true
+  - type: textarea
+    id: operation
+    attributes:
+      label: Real input/output contract
+      description: Explain the actual value, accepted domain, events, valid transitions and how developers would use it.
+    validations:
+      required: true
+  - type: textarea
+    id: interaction
+    attributes:
+      label: Physical motion and accessible alternatives
+      description: Specify the changing geometry tied to the actual value, pointer/touch/keyboard operation, focus and reduced-motion handling.
+    validations:
+      required: true
+  - type: textarea
+    id: difference
+    attributes:
+      label: Distinction from current controls
+      description: Cite existing gallery entries that are closest, and explain the different functionality.
+    validations:
+      required: true
+  - type: checkboxes
+    id: originality
+    attributes:
+      label: Requirements
+      options:
+        - label: The design can be delivered as one original zero-dependency runtime file.
+          required: true
+        - label: No protected brand, character or third-party artwork is needed.
+          required: true
