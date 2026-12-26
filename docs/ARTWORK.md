@@ -32,3 +32,11 @@ Two independently generated original source renders: a transparent instrument/tu
 | cartridge.webp | `550f5e9cabd7a6212fa34391f05a9ee6d73acc90070df5c830a18e7a9fc165c0` |
 | specimen.webp | `9685b379469103c5f854c29e955e7a76641a9211bf70e90e9087f6bbeafdd788` |
 | turret.webp | `0aef13bc539cf70a3de56ee14ed805a35c3d8875747620590c82584a3240f502` |
+
+## Collection field study: The instrument room
+
+The original workshop photograph-style hero was generated specifically as an atmospheric gallery identity, not as a product photograph of real equipment. It depicts an original pearl ceramic optical instrument with petrol-blue details, a watch movement, gauge and tools at a quiet charcoal workbench. The 1536 × 1024 original was resized to 1280 × 853 WebP. No images from Mica, Silvergrain or external manufacturers are used. This is separate gallery artwork, not part of an individual component archive.
+
+| Asset | SHA-256 |
+|---|---|
+| `gallery-art/precision-workbench.webp` | `963d9cb3e33a3e6d9ddcf82fa2fbb035a0244a09951145314c2517a2088513ce` |
