@@ -3,6 +3,7 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
 const root=path.resolve(__dirname,'..'),registry=JSON.parse(fs.readFileSync(path.join(root,'registry.json'),'utf8'));
 assert.equal(registry.target,284);assert.equal(new Set(registry.components.map(x=>x.tag)).size,registry.components.length);
 const page=fs.readFileSync(path.join(root,'index.html'),'utf8');
+const hero=path.join(root,'gallery-art','precision-workbench.webp'),heroBytes=fs.readFileSync(hero);assert.ok(page.includes('gallery-art/precision-workbench.webp'));assert.equal(heroBytes.subarray(0,4).toString(),'RIFF');assert.equal(heroBytes.subarray(8,12).toString(),'WEBP');assert.ok(heroBytes.length>1000);
 for(const c of registry.components){
  assert.ok(page.includes(c.tag)&&page.includes(c.entry));const p=path.join(root,c.slug);
  for(const f of [c.slug+'.js',c.slug+'.css','index.html','README.md','API.md','types.d.ts','LICENSE','package.json'])assert.ok(fs.statSync(path.join(p,f)).isFile());
