@@ -42,7 +42,7 @@
       "slug": "micrometer-bench",
       "tag": "cg-micrometer-bench",
       "name": "Micrometer Bench",
-      "entry": "micrometer-bench/micrometer-bench.js",
+      "entry": "micrometer-bench/standalone.js",
       "demo": "micrometer-bench/index.html"
     }
   ]
