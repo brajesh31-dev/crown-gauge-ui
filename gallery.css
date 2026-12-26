@@ -54,3 +54,6 @@ cg-movement-jig{--cg-panel-bg:#e5ebe3;--cg-panel-rule:#bac8bd;--cg-panel-ink:#22
 .demo > cg-jewel-tray{max-width:530px}
 .hero-copy,.hero-photo{min-width:0}
 @media(max-width:750px){.hero,.exhibits{grid-template-columns:minmax(0,1fr)}}
+
+/* The full wordmark and navigation remain readable on narrow displays. */
+@media(max-width:520px){.mast{flex-wrap:wrap;gap:10px}.mast nav{flex-basis:100%;gap:18px;justify-content:flex-start}.mark{font-size:18px}}
