@@ -10,6 +10,7 @@ const root=path.resolve(__dirname,'..'),server=spawn('python3',['-m','http.serve
    await p.goto('http://127.0.0.1:8764/');await p.waitForFunction(()=>['cg-crown-dial','cg-escapement-latch','cg-jewel-tray'].every(tag=>customElements.get(tag)));
    // All original mechanism parts must decode, not merely have paths.
    await p.waitForFunction(()=>['cg-crown-dial','cg-escapement-latch','cg-jewel-tray'].every(tag=>[...document.querySelector(tag).shadowRoot.querySelectorAll('img')].every(img=>img.complete&&img.naturalWidth>0)));
+   assert.equal(await p.evaluate(()=>['cg-crown-dial','cg-escapement-latch'].every(tag=>[...document.querySelector(tag).shadowRoot.querySelectorAll('img')].every(img=>img.src.startsWith('data:image/webp;base64,'))&&document.querySelector(tag).shadowRoot.querySelector('style')&&!document.querySelector(tag).shadowRoot.querySelector('link[rel=stylesheet]'))),true,'standalone controls contain CSS and image layers');
    const overflow=await p.evaluate(()=>({width:document.documentElement.scrollWidth,viewport:innerWidth,offenders:[...document.querySelectorAll('body *')].map(el=>({tag:el.tagName,cls:String(el.className||''),right:Math.round(el.getBoundingClientRect().right),left:Math.round(el.getBoundingClientRect().left)})).filter(x=>x.right>innerWidth+1||x.left< -1).slice(0,12)}));
    assert.equal(overflow.width<=overflow.viewport,true,'gallery overflow '+JSON.stringify(overflow));
    await p.waitForFunction(()=>{const i=document.querySelector('.workbench-photo');return i&&i.complete&&i.naturalWidth>0});
