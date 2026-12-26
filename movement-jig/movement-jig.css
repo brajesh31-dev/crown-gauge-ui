@@ -9,3 +9,13 @@
 /* Reserve real layout space for the elevated arm instead of letting the
    articulated silhouette overlap surrounding headings or gallery controls. */
 :host{padding-block-start:clamp(36px,9%,86px)}
+
+/* Keep standalone materials; a host gallery can harmonize the status plate. */
+:host {container-type:inline-size;width:100%}
+.readout{background:var(--cg-panel-bg,#eee9df);border-color:var(--cg-panel-rule,#c6b8a5);box-shadow:inset 0 1px #fff,3px 3px 0 var(--cg-panel-shadow,#d2c6b2)}
+.readout .serial,.meter strong{color:var(--cg-panel-ink,#765127)}
+.readout li,.meter span,.status{color:var(--cg-panel-muted,#51473c)}
+.done .check{background:var(--cg-panel-ink,#8a632e);border-color:var(--cg-panel-ink,#8a632e)}
+.done{color:var(--cg-panel-ink,#60421c)!important}
+.actions button{border-color:var(--cg-panel-rule,#b09d80);color:var(--cg-panel-ink,#674827)}
+@container (max-width:620px){.part-hit span{font-size:8px;padding:2px 3px;max-width:100%;white-space:nowrap}.readout{padding:12px}.instruction{font-size:12px}}
