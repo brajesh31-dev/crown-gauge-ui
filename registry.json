@@ -51,6 +51,13 @@
       "name": "Chronograph Station",
       "entry": "chronograph-station/standalone.js",
       "demo": "chronograph-station/index.html"
+    },
+    {
+      "slug": "balance-station",
+      "tag": "cg-balance-station",
+      "name": "Balance Station",
+      "entry": "balance-station/standalone.js",
+      "demo": "balance-station/index.html"
     }
   ]
 }
