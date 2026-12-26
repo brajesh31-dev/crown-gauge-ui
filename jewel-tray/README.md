@@ -14,10 +14,12 @@ The package is a private development manifest; no public registry version is cla
 npm pack ./jewel-tray --offline --ignore-scripts
 ```
 
-## Usage
+## One-file usage
+
+Copy only `standalone.js`: it embeds original visuals and scoped CSS, without requiring any external runtime assets. Original editable source files remain available for maintenance.
 
 ```html
-<script type="module" src="./jewel-tray/jewel-tray.js"></script>
+<script type="module" src="./jewel-tray/standalone.js"></script>
 <form><cg-jewel-tray name="parts" selected="ruby"></cg-jewel-tray></form>
 ```
 
