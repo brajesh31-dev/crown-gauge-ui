@@ -10,7 +10,7 @@
 
 ![Original photographic-style specimen](optic-bench/art/specimen.webp)
 
-Crown & Gauge explores how a physical object can serve as the actual interface rather than being an illustration behind an ordinary button. It draws on two related material studies: contemporary ceramic, petrol-blue detailing and polished nickel; and traditional bronze, blued steel and walnut. Real separate parts, genuine state changes, and deliberate movement remain the center of the experience. The source is a development preview, not a released package.
+Crown & Gauge explores how a physical object can serve as the actual interface rather than being an illustration behind an ordinary button. It draws on two related material studies: contemporary ceramic, petrol-blue detailing and polished nickel; and traditional bronze, blued steel and walnut. Real separate parts, genuine state changes, and deliberate movement remain the center of the experience. The gallery is the complete art-bearing browser demonstration of the currently implemented controls; the source, gallery, and any versioned registry archive are verified as distinct deliverables.
 
 ## Contents
 
@@ -18,6 +18,9 @@ Crown & Gauge explores how a physical object can serve as the actual interface r
 - [Interactive instruments](#interactive-instruments)
 - [Use the components](#use-the-components)
 - [State and interaction contract](#state-and-interaction-contract)
+- [Independent module design](#independent-module-design)
+- [Developer guidance and project upkeep](#developer-guidance-and-project-upkeep)
+- [Native form integration](#native-form-integration)
 - [Visual design and motion](#visual-design-and-motion)
 - [Verification and deployment](#verification-and-deployment)
 - [Packaging and artwork](#packaging-and-artwork)
@@ -25,7 +28,7 @@ Crown & Gauge explores how a physical object can serve as the actual interface r
 
 ## Project status
 
-The collection has a target of **284 distinct components**, selected once from the requested 30–300 range. Nine components currently exist in source. The gallery reflects the last verified GitHub Actions Pages deployment; the source count and the live count need not be equal while a run is pending. No target count has been presented as completed. The first five established the Instrument Room visual direction; the collection now expands with individually modeled controls. No public registry or production version has yet been published.
+The collection has a target of **284 distinct components**, selected once from the requested 30–300 range. **Nine distinct components** exist in source and were verified live at the baseline checkpoint, with [Pages run 51877101978](https://github.com/brajesh31-dev/crown-gauge-ui/actions/runs/51877101978) successful. The latest source count and live deployment may differ while a run is pending; consult the exact workflow revision. No target count has been presented as completed. This enhancement preserves all nine original mechanisms, their runtime files and artwork. Versioned registry publication is a separate process; look to the [distribution guide](docs/DISTRIBUTION.md) and actual registry evidence, not this development manifest.
 
 ## Interactive instruments
 
@@ -101,6 +104,7 @@ Use an isolated instance for each separate field. The value model belongs to tha
 
 ## Developer guidance and project upkeep
 
+- [Native application integration](docs/INTEGRATION.md): worked form example, event lifecycle and data responsibilities.
 - [Accessibility and interaction contract](docs/ACCESSIBILITY.md): actual keyboard alternatives, reduced-motion behavior, focus semantics, forms and practical review procedure.
 - [Distribution and artwork boundary](docs/DISTRIBUTION.md): single-file runtime entry, editable sources and code-only registry policy.
 - [Support](SUPPORT.md): how to isolate a problem and report actual expected/observed behavior.
@@ -136,6 +140,59 @@ The standalone browser entry `standalone.js` embeds its stylesheet and original 
 
 Each folder contains the module, styling, a standalone HTML demo, local artwork, typed contract and integration documentation. A host can create multiple independent instances, set them programmatically, and read valid values without scraping rendered text. Read the component's API document before relying on exact event payloads or value constraints.
 
+## Native form integration
+
+The instrument room is not an HTML theme that a host must adopt in full. The module registers an independent element, its own shadow scope and platform-native form association. Register one or several entries, name controls like other form fields, and handle an application-specific workflow.
+
+```mermaid
+flowchart LR
+  A[User operates mechanism] --> B[Bounded per-instance model]
+  B --> C[Original artwork motion]
+  B --> D[Native form value]
+  B --> E[Readable state and native focus]
+  B --> F[Input and committed change]
+  F --> G[Host validation and persistence]
+```
+
+The visual mechanism, native value and event contract derive from the same state; the host stays responsible for trusted validation and storage. For example, two Crown Dials can maintain independent signed settings, while a Jewel Tray's multiple selected parts produce repeated field names. A Balance Station's totals and beam motion derive from the same four exclusive assignments. The Chronograph measures local elapsed time rather than an animation counter. The Trace Recorder renders user-provided sample data rather than inventing a reading.
+
+```html
+<script type="module" src="./crown-dial/standalone.js"></script>
+<script type="module" src="./jewel-tray/standalone.js"></script>
+<form id="instrument-settings">
+  <cg-crown-dial name="offset" value="-3"></cg-crown-dial>
+  <cg-jewel-tray name="part" selected="gear"></cg-jewel-tray>
+  <button type="submit">Inspect settings</button>
+</form>
+```
+
+```js
+await customElements.whenDefined('cg-crown-dial');
+await customElements.whenDefined('cg-jewel-tray');
+const form = document.querySelector('#instrument-settings');
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  const data = new FormData(form);
+  console.log({offset: data.get('offset'), parts: data.getAll('part')});
+});
+```
+
+For actual event detail, default attribute vs current property, native reset, optional input constraints, and keyboard behavior, refer directly to each verified contract:
+
+| Instrument | Developer API | Verification |
+| --- | --- | --- |
+| Crown Dial | [API](crown-dial/API.md) | [Tests](crown-dial/TESTING.md) |
+| Escapement Latch | [API](escapement-latch/API.md) | [Tests](escapement-latch/TESTING.md) |
+| Jewel Tray | [API](jewel-tray/API.md) | [Tests](jewel-tray/TESTING.md) |
+| Movement Assembly Jig | [API](movement-jig/API.md) | [Tests](movement-jig/TESTING.md) |
+| Optic Bench | [API](optic-bench/API.md) | [Tests](optic-bench/TESTING.md) |
+| Micrometer Bench | [API](micrometer-bench/API.md) | [Tests](micrometer-bench/TESTING.md) |
+| Chronograph Station | [API](chronograph-station/API.md) | [Tests](chronograph-station/TESTING.md) |
+| Balance Station | [API](balance-station/API.md) | [Tests](balance-station/TESTING.md) |
+| Trace Recorder | [API](trace-recorder/API.md) | [Tests](trace-recorder/TESTING.md) |
+
+The [native forms and lifecycle handbook](docs/INTEGRATION.md) provides a complete integration pattern and explains which native values are strings, structured JSON or repeated fields, how cancellation differs from commitment and when the host should manage caller data separately. The complete runtime contains original images and works without another runtime library. A manually adapted code-only excerpt cannot be called equivalent to the full visual mechanism.
+
 ## State and interaction contract
 
 Native semantic controls supply focus, Enter/Space and arrow-key behavior where relevant. Visual objects are bound to actual instance state. The status text exposes the value clearly; disabled controls reject new interactions, and form reset returns the declared starting value. Pointer movement is not a substitute for committed application input. Programmatic writes remain distinct from user action. Form-associated elements participate in native `FormData`.
@@ -150,10 +207,11 @@ The original visual layers use coherent materials, separate moving parts, regist
 
 ```sh
 node tools/verify.cjs
+node tools/check-distribution.cjs
 node tools/assemble.cjs
 ```
 
-The first checks actual registered components, required files and genuine WebP assets. The second assembles the static gallery under `_site`. GitHub Actions checks the source, runs browser interaction tests with pinned Playwright and Chromium on desktop and narrow screens, assembles the Pages artifact and deploys only after the verification job succeeds. Separate movement-pilot and optic-pilot workflows exercise the independent components. See [Actions history](https://github.com/brajesh31-dev/crown-gauge-ui/actions) for the actual result of each run, including failures. [Testing guide](docs/TESTING.md) describes the checks and what they do not establish.
+The first checks actual registered components, required files and genuine WebP assets. The distribution-integrity check deterministically regenerates the standalone files and compares their hashes, verifying independent demos and repository guidance. The last assembles the static gallery under `_site`. GitHub Actions checks the source, runs browser interaction tests with pinned Playwright and Chromium on desktop and narrow screens, assembles the Pages artifact and deploys only after the verification job succeeds. Separate movement-pilot and optic-pilot workflows exercise the independent components. See [Actions history](https://github.com/brajesh31-dev/crown-gauge-ui/actions) for the actual result of each run, including failures. [Testing guide](docs/TESTING.md) describes the checks and what they do not establish.
 
 ## Packaging and artwork
 
@@ -165,9 +223,13 @@ npm pack ./escapement-latch --offline --ignore-scripts
 npm pack ./jewel-tray --offline --ignore-scripts
 npm pack ./movement-jig --offline --ignore-scripts
 npm pack ./optic-bench --offline --ignore-scripts
+npm pack ./micrometer-bench --offline --ignore-scripts
+npm pack ./chronograph-station --offline --ignore-scripts
+npm pack ./balance-station --offline --ignore-scripts
+npm pack ./trace-recorder --offline --ignore-scripts
 ```
 
-These are archive development commands, not claims that public npm or GitHub Packages releases exist. The current local preview manifests remain private. A future public code-only release must explicitly separate code from artwork and verify its install contract.
+These are archive development commands, not claims that public npm or GitHub Packages releases exist. The current local preview manifests remain private. The standalone files embed actual original artwork. An archive using those complete files is art-bearing; any separate package publication must accurately preserve the applicable artwork notice and authorization, verify the exact archive and install contract, and distinguish staged from public versions. A package archive dry-run is not publication. The [distribution guide](docs/DISTRIBUTION.md) documents source, CDN, Pages, Packages, Releases and npm as independent delivery routes.
 
 The [MIT license](LICENSE) applies to original software. The original generated images are separately described in [NOTICE](NOTICE.md) and the [artwork inventory](docs/ARTWORK.md); the software license does not grant additional rights in artwork or unrelated assets. No external brand, music or copied product media is included.
 
