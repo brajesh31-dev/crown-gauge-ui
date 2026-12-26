@@ -1,0 +1,8 @@
+{
+  "name":"@brajesh31-dev/crown-gauge-micrometer-bench",
+  "version":"0.0.1","private":true,"type":"module",
+  "main":"micrometer-bench.js","types":"types.d.ts","license":"MIT",
+  "description":"Form-associated simulated micrometer with specimen contact and held measurements.",
+  "repository":{"type":"git","url":"git+https://github.com/brajesh31-dev/crown-gauge-ui.git","directory":"micrometer-bench"},
+  "files":["micrometer-bench.js","micrometer-bench.css","types.d.ts","README.md","API.md","MAKING-OF.md","TESTING.md","LICENSE","art"]
+}
