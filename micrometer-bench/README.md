@@ -8,10 +8,10 @@ A tactile measuring simulator for interfaces involving a bounded opening, a know
 
 ## Quick integration
 
-Copy the directory including its stylesheet and artwork to a served application. There are no dependencies. The development manifest is private until a code-only distribution is verified.
+Copy just `standalone.js` to a served application. It contains its original artwork, scoped CSS and all interaction logic; there are no external runtime dependencies. The separate source files and artwork are maintained for readability and provenance. The development manifest is private until a code-only distribution is verified.
 
 ```html
-<script type="module" src="./micrometer-bench/micrometer-bench.js"></script>
+<script type="module" src="./micrometer-bench/standalone.js"></script>
 <form id="inspection">
   <cg-micrometer-bench name="measurement" specimen="shim" gap="10"></cg-micrometer-bench>
   <button type="reset">Reset</button>
