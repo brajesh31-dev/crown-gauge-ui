@@ -21,21 +21,21 @@
       "slug": "jewel-tray",
       "tag": "cg-jewel-tray",
       "name": "Jewel Tray",
-      "entry": "jewel-tray/jewel-tray.js",
+      "entry": "jewel-tray/standalone.js",
       "demo": "jewel-tray/index.html"
     },
     {
       "slug": "movement-jig",
       "tag": "cg-movement-jig",
       "name": "Movement Assembly Jig",
-      "entry": "movement-jig/movement-jig.js",
+      "entry": "movement-jig/standalone.js",
       "demo": "movement-jig/index.html"
     },
     {
       "slug": "optic-bench",
       "tag": "cg-optic-bench",
       "name": "Optic Bench",
-      "entry": "optic-bench/optic-bench.js",
+      "entry": "optic-bench/standalone.js",
       "demo": "optic-bench/index.html"
     },
     {
