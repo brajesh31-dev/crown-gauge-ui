@@ -4,12 +4,12 @@ const server=spawn('python3',['-m','http.server','8766','--bind','127.0.0.1'],{c
 (async()=>{try{await new Promise(r=>setTimeout(r,350));const browser=await chromium.launch({headless:true});try{
  for(const width of [1280,390,320]){
   const p=await browser.newPage({viewport:{width,height:900},reducedMotion:width===320?'reduce':'no-preference'});
-  const errors=[];p.on('pageerror',e=>errors.push(e.stack));p.on('response',r=>{if(r.status()>=400)errors.push(r.status()+' '+r.url())});
+  const errors=[],requests=[];p.on('request',r=>requests.push(r.url()));p.on('pageerror',e=>errors.push(e.stack));p.on('response',r=>{if(r.status()>=400)errors.push(r.status()+' '+r.url())});
   try{
    await p.goto('http://127.0.0.1:8766/optic-bench/');
    const bench=p.locator('cg-optic-bench[name=inspection]'),viewer=bench.getByRole('button',{name:/Inspect specimen/}),turret=bench.getByRole('button',{name:/Change objective/});
    await p.waitForFunction(()=>{const e=document.querySelector('cg-optic-bench');return customElements.get('cg-optic-bench')&&e.shadowRoot&&[...e.shadowRoot.querySelectorAll('img')].every(img=>img.complete&&img.naturalWidth>0)&&getComputedStyle(e.shadowRoot.querySelector('.viewer')).position==='absolute'});
-   assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+   assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);assert.ok(requests.some(r=>r.endsWith('/standalone.js')));assert.ok(!requests.some(r=>r.endsWith('.css')||r.endsWith('.webp')),'standalone loads no separate default assets');
    assert.deepEqual(await bench.evaluate(e=>e.value),{magnification:2,x:50,y:50});
    assert.equal(await viewer.evaluate(e=>e.style.getPropertyValue('--scale')),'2');
    assert.equal(await bench.locator('.turret').evaluate(e=>e.style.getPropertyValue('--turn')),'120deg');
