@@ -81,7 +81,7 @@ The project maintains private development manifests; a separate verified archive
 | Balance Station | `@brajesh31/crown-gauge-balance-station` | `@brajesh31-dev/crown-gauge-balance-station` | `balance-station-v0.0.1` |
 | Trace Recorder | `@brajesh31/crown-gauge-trace-recorder` | `@brajesh31-dev/crown-gauge-trace-recorder` | `trace-recorder-v0.0.1` |
 
-All names above are planned targets until the actual registry entry and release tag have been independently verified. An npm stage is not an ordinary installable version until the maintainer independently approves the stage. No direct public npm publish is part of this release sequence. After owner approval, a consumer may install an individual package using its exact verified name and version; the public GitHub-backed CDN route remains separate. For an umbrella consumer, import the desired slug as its corresponding package subpath, rather than importing all controls at once.
+All ten GitHub Packages and release tags above were verified at v0.0.1. The twenty personal and organizational npm stages were separately submitted and verified; they require registry validation and independent owner approval and are not published npm versions. An npm stage is not an ordinary installable version until the maintainer independently approves the stage. No direct public npm publish is part of this release sequence. After owner approval, a consumer may install an individual package using its exact verified name and version; the public GitHub-backed CDN route remains separate. For an umbrella consumer, import the desired slug as its corresponding package subpath, rather than importing all controls at once.
 
 ```mermaid
 flowchart TD
@@ -97,3 +97,10 @@ flowchart TD
 ```
 
 The evidence file records the exact source revision, per-file hashes, archive inventory and embedded original artwork provenance. The archive checker opens the actual tarball and compares the actual bytes against the evidence rather than trusting only a package manifest.
+
+
+## Verified delivery checkpoint — 2026-12-26
+
+The immutable preview source is `fcba34cecaf856ff17bda47fef9b5503da38bff5`. [Release workflow](https://github.com/brajesh31-dev/crown-gauge-ui/actions/runs/51894070627) completed all ten jobs successfully. The public package list was checked with the public visibility filter; all ten release files and evidence SHA-256 digests matched independently rebuilt local artifacts. All nine jsDelivr standalone files at the pinned source commit matched byte-for-byte. Separate npm stage records for the personal and organization names matched their tarball shasums and complete scoped inventory. These are not live npm versions. The hosted Pages, handbook, standalone regeneration, archive and CodeQL checks passed for the release source.
+
+Use the release archive, immutable CDN link or the explicitly named GitHub registry package when evaluating the preview. Treat this as an early preview for original workshop-inspired interface mechanics, not a calibrated instrument. The complete standalone runtime retains only the authorized embedded original layers; standalone artwork files and gallery imagery are outside the registry archives.
