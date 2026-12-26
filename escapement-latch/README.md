@@ -14,10 +14,12 @@ The package is a private development manifest; no public registry version is cla
 npm pack ./escapement-latch --offline --ignore-scripts
 ```
 
-## Usage
+## One-file usage
+
+Copy just `standalone.js`. It includes its own scoped CSS and original image layers, and does not import separate artwork or dependencies. The editable original source and image files remain available for maintenance.
 
 ```html
-<script type="module" src="./escapement-latch/escapement-latch.js"></script>
+<script type="module" src="./escapement-latch/standalone.js"></script>
 <form><cg-escapement-latch name="latch" checked></cg-escapement-latch></form>
 ```
 
