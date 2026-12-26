@@ -1,0 +1,7 @@
+{
+ "name":"@brajesh31-dev/crown-gauge-chronograph-station","version":"0.0.1",
+ "private":true,"type":"module","main":"standalone.js","types":"types.d.ts","license":"MIT",
+ "description":"Self-contained stopwatch control with physical chronograph interaction and real lap timing.",
+ "repository":{"type":"git","url":"git+https://github.com/brajesh31-dev/crown-gauge-ui.git","directory":"chronograph-station"},
+ "files":["standalone.js","chronograph-station.js","chronograph-station.css","types.d.ts","README.md","API.md","MAKING-OF.md","TESTING.md","LICENSE","art"]
+}
