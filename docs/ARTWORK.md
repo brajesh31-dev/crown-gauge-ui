@@ -60,3 +60,14 @@ Three original alpha-cropped assets depicting the fictional chrono housing, sepa
 | chronograph-station/art/case.webp | `28db4544e00337bf51220cf13e5ce209d3661af2525462f963c351a3e02ea13f` |
 | chronograph-station/art/needle.webp | `0bd0034ce4aa2683202b55bc548664a213cbaf8584b2b6a16ca600da865a9b8f` |
 | chronograph-station/art/subdial.webp | `c1238afc0fd91544579a601ef4c7138984e16854efdbdc3f4d26a27e355a2c0b` |
+
+## Balance Station
+
+Four original alpha-cropped isolated instrument assets. The independent pan illustration is used twice; each calibrated mass has its own live identity and shares the fictional weight artwork. The standalone embeds these exact original WebPs.
+
+| Asset | SHA-256 |
+|---|---|
+| balance-station/art/base.webp | `2686826f960757e1853c7b82d889fabeeaf73506ce06f8223c69d310f3e54a77` |
+| balance-station/art/beam.webp | `5386daf9199517c5b652d381a4cc82eb5bf521f7394b49bbfd66709be2ea8c07` |
+| balance-station/art/pan.webp | `04dfb8886f2c6c99efb1b1d314df3a9ddb9b02421321b258c867825ded02a865` |
+| balance-station/art/weight.webp | `d149300f75a66e2f9d53d51001eda62fd0ad804c7c76ea4ddfd1e8ae259c5a7a` |
