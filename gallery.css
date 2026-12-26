@@ -46,3 +46,11 @@ cg-movement-jig{--cg-panel-bg:#e5ebe3;--cg-panel-rule:#bac8bd;--cg-panel-ink:#22
 @media(max-width:750px){main,.mast,.global-footer{width:calc(100% - 34px)}.mast nav{gap:12px}.mast nav a{font-size:11px}.mark{gap:7px}.monogram{scale:.88;transform-origin:left center}.hero{grid-template-columns:1fr;margin:18px 0 28px}.hero-copy{padding:22px 21px 24px 25px}.hero-copy::before{left:11px}.hero h1{font-size:clamp(44px,10vw,58px)}.hero-bottom{margin-top:18px;padding-top:13px}.hero-photo img{aspect-ratio:1.8;object-fit:cover}.hero-photo figcaption{font-size:8px}.catalog-heading{display:block}.catalog-heading>p{margin:6px 0 0}.filter{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto}.filter output{grid-column:1/-1;margin:0}.exhibits{grid-template-columns:1fr;gap:22px;margin-top:21px}.entry header{min-height:0;padding-bottom:4px}.demo{padding:9px 8px}}
 @media(max-width:370px){main,.mast,.global-footer{width:calc(100% - 24px)}.mast{gap:9px;flex-wrap:wrap}.mast nav{gap:14px}.hero-copy{padding:21px 16px 23px 24px}.hero-bottom{gap:12px}.hero-link{font-size:11px}.inventory strong{font-size:34px}.filter{gap:7px}.filter input,.filter select,.filter button{padding:7px 6px;font-size:12px}.entry h2{font-size:25px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+
+/* Intrinsic artwork sizes must never enlarge a narrow exhibition column. */
+.demo{grid-template-columns:minmax(0,1fr)}
+.demo > *{min-width:0;width:100%;max-width:100%}
+.demo > cg-escapement-latch{max-width:370px}
+.demo > cg-jewel-tray{max-width:530px}
+.hero-copy,.hero-photo{min-width:0}
+@media(max-width:750px){.hero,.exhibits{grid-template-columns:minmax(0,1fr)}}
