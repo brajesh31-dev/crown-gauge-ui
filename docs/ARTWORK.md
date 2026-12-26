@@ -50,3 +50,13 @@ Three original independently cropped alpha-connected assets generated for this s
 | micrometer-bench/art/frame.webp | `d443a8a8c1bf3db210e50c21f1c4f719115eda0ba26885069d650567ff7b8dec` |
 | micrometer-bench/art/spindle.webp | `dadf6229f90dc344344272eeec3b39445c345c73ca0caa65680e2d13f94164cd` |
 | micrometer-bench/art/shim.webp | `6878661a31cddfffeddca0f151dc3f7f6ec5d8fdf74facf81d0d709452fbe462` |
+
+## Chronograph Station
+
+Three original alpha-cropped assets depicting the fictional chrono housing, separate ruby-pivot needle and subdial. The standalone runtime embeds the same exact WebP assets.
+
+| Asset | SHA-256 |
+|---|---|
+| chronograph-station/art/case.webp | `28db4544e00337bf51220cf13e5ce209d3661af2525462f963c351a3e02ea13f` |
+| chronograph-station/art/needle.webp | `0bd0034ce4aa2683202b55bc548664a213cbaf8584b2b6a16ca600da865a9b8f` |
+| chronograph-station/art/subdial.webp | `c1238afc0fd91544579a601ef4c7138984e16854efdbdc3f4d26a27e355a2c0b` |
