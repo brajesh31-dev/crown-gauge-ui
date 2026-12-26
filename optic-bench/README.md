@@ -6,10 +6,10 @@ A contemporary ceramic and nickel optical instrument where the viewer, lens turr
 
 ## Integrate
 
-Copy the component directory intact or include its private development archive after inspecting it locally. Assets resolve relative to the module; no network service or external asset is required for the sample.
+Copy just `standalone.js` into your served application. All default artwork, CSS and code are included; no network runtime dependencies are required. A caller-provided specimen URL is optional.
 
 ```html
-<script type="module" src="./optic-bench/optic-bench.js"></script>
+<script type="module" src="./optic-bench/standalone.js"></script>
 <form>
   <cg-optic-bench name="inspection" magnification="2" x="50" y="50"></cg-optic-bench>
 </form>
