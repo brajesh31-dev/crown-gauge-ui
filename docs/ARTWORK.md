@@ -71,3 +71,12 @@ Four original alpha-cropped isolated instrument assets. The independent pan illu
 | balance-station/art/beam.webp | `5386daf9199517c5b652d381a4cc82eb5bf521f7394b49bbfd66709be2ea8c07` |
 | balance-station/art/pan.webp | `04dfb8886f2c6c99efb1b1d314df3a9ddb9b02421321b258c867825ded02a865` |
 | balance-station/art/weight.webp | `d149300f75a66e2f9d53d51001eda62fd0ad804c7c76ea4ddfd1e8ae259c5a7a` |
+
+## Trace Recorder
+
+Two original isolated transparent illustration layers: fictional recorder housing and the rotating feed knob. The SVG chart and moving data trace are authored from native code; the standalone embeds these exact original WebPs.
+
+| Asset | SHA-256 |
+|---|---|
+| trace-recorder/art/recorder.webp | `1fff5053687cb2c573e6de9a174f141389e078f8cff150199fcb671f3014af70` |
+| trace-recorder/art/knob.webp | `cf5efd50a5bcdb39bb58f0f6b40f78f8dbbb93ce82f6deb6c029b28ad051bfd3` |
