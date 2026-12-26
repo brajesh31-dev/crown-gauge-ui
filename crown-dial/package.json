@@ -3,7 +3,7 @@
   "version": "0.0.1",
   "private": true,
   "type": "module",
-  "main": "crown-dial.js",
+  "main": "standalone.js",
   "types": "types.d.ts",
   "license": "MIT",
   "description": "Signed integer from \u221212 to +12. A separately rendered crown rotates with its actual value.",
@@ -19,6 +19,7 @@
     "README.md",
     "API.md",
     "LICENSE",
-    "art"
+    "art",
+    "standalone.js"
   ]
 }
