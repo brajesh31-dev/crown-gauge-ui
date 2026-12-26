@@ -1,0 +1,36 @@
+name: Documentation improvement
+description: Report a specific inaccurate or missing consumer contract.
+title: "Docs: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please use fictional data. Report vulnerabilities privately through the Security tab instead.
+  - type: input
+    id: revision
+    attributes:
+      label: Source commit or confirmed package version
+      description: A staging version is not a public release.
+    validations:
+      required: true
+  - type: input
+    id: location
+    attributes:
+      label: Affected document and heading
+      placeholder: crown-dial/API.md, Reset baseline
+    validations:
+      required: true
+  - type: textarea
+    id: discrepancy
+    attributes:
+      label: Actual discrepancy
+      description: Describe what the document states and what the real control does.
+    validations:
+      required: true
+  - type: textarea
+    id: verification
+    attributes:
+      label: Reproduction or proposed improvement
+      description: Include a small browser fixture or relevant source line without private data.
+    validations:
+      required: true
