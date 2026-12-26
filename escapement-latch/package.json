@@ -3,7 +3,7 @@
   "version": "0.0.1",
   "private": true,
   "type": "module",
-  "main": "escapement-latch.js",
+  "main": "standalone.js",
   "types": "types.d.ts",
   "license": "MIT",
   "description": "Boolean local preference. A separate lever pivots and one of the glass jewels lights.",
@@ -19,6 +19,7 @@
     "README.md",
     "API.md",
     "LICENSE",
-    "art"
+    "art",
+    "standalone.js"
   ]
 }
