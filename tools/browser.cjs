@@ -11,6 +11,9 @@ const root=path.resolve(__dirname,'..'),server=spawn('python3',['-m','http.serve
    // All original mechanism parts must decode, not merely have paths.
    await p.waitForFunction(()=>['cg-crown-dial','cg-escapement-latch','cg-jewel-tray'].every(tag=>[...document.querySelector(tag).shadowRoot.querySelectorAll('img')].every(img=>img.complete&&img.naturalWidth>0)));
    assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,'gallery overflow');
+   await p.waitForFunction(()=>{const i=document.querySelector('.workbench-photo');return i&&i.complete&&i.naturalWidth>0});
+   assert.equal(await p.locator('#collection-total').innerText(),'05','Hero count accurately reflects source inventory');
+   assert.equal(await p.locator('.workbench-photo').isVisible(),true,'The original workshop image is rendered');
    await p.waitForFunction(()=>['cg-optic-bench','cg-movement-jig'].every(tag=>customElements.get(tag)&&[...document.querySelector(tag).shadowRoot.querySelectorAll('img')].every(img=>img.complete&&img.naturalWidth>0)));
    await p.waitForFunction(()=>getComputedStyle(document.querySelector('cg-optic-bench').shadowRoot.querySelector('.viewer')).position==='absolute'&&getComputedStyle(document.querySelector('cg-movement-jig').shadowRoot.querySelector('.scene')).position==='relative');
    assert.equal(await p.evaluate(()=>['cg-optic-bench','cg-movement-jig'].every(tag=>document.querySelector(tag).getBoundingClientRect().width>=220)),true,'Both product exhibits retain usable width');
