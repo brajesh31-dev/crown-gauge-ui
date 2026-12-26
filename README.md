@@ -77,6 +77,38 @@ The ceramic and nickel fixture, sculpted handling arm, steel mainplate, brass op
 
 The instrument is a browser-local creative interface, not instructions for the repair or operation of real equipment.
 
+## Independent module design
+
+The public gallery is a set of component demonstrations, not a required application framework. A developer can select one mechanism and copy its standalone entry file. Each runtime contains the original default artwork, internal scoped CSS, interaction, native custom-element registration and form association. The editable source files remain separate for maintenance and provenance. This permits a single control to live inside another application without the gallery, any asset folder or any third-party library.
+
+A physical metaphor is accepted only when it has a real control contract. A movement, text cue, luminous indication or rotating part reflects a bounded state rather than an unrelated decorative animation. The visual scene is intentionally tied to the same input domain used by the form and programmatic property. For example, holding the Micrometer's reading requires sample contact, while the Balance Station's beam deflects according to the actual left/right mass difference. The Chronograph advances according to a monotonic local clock rather than incrementing a counter once per visual frame.
+
+### Interaction matrix and application integration
+
+| Interaction family | Control | Example consumer need |
+| --- | --- | --- |
+| Signed numeric setting | Crown Dial | Adjust a bounded local preference |
+| Boolean switch | Escapement Latch | Change an independent two-state setting |
+| Multiple selection | Jewel Tray | Collect a real set of chosen identifiers |
+| Ordered assembly | Movement Assembly Jig | Commit sequential state with order constraints and undo |
+| Pan and magnification | Optic Bench | Inspect a supplied image with normalized coordinates |
+| Bounded constrained opening | Micrometer Bench | Choose a simulated sample and deliberately hold a reading |
+| Real elapsed time and laps | Chronograph Station | Record local duration and split values |
+| Weighted allocation | Balance Station | Assign distinct finite-weight entities to exclusive groups |
+| Supplied-data cursor | Trace Recorder | Navigate actual values in a caller-owned array |
+
+Use an isolated instance for each separate field. The value model belongs to that instance, so placing two elements in the same form does not conflate their state. Read the documented property or the resulting FormData, and handle the composed input/change events to integrate with your own application's state. Programmatic updates should remain silent unless the API explicitly specifies a command that acts like a user operation.
+
+## Developer guidance and project upkeep
+
+- [Accessibility and interaction contract](docs/ACCESSIBILITY.md): actual keyboard alternatives, reduced-motion behavior, focus semantics, forms and practical review procedure.
+- [Distribution and artwork boundary](docs/DISTRIBUTION.md): single-file runtime entry, editable sources and code-only registry policy.
+- [Support](SUPPORT.md): how to isolate a problem and report actual expected/observed behavior.
+- [Community conduct](CODE_OF_CONDUCT.md): respectful critique, private reporting and original-design expectations.
+- [Contribution policy](CONTRIBUTING.md) and [security reporting](SECURITY.md): scope and workflow.
+
+The contribution forms and pull request checklist ask for minimal reproducible examples, actual state transitions and honest verification. A new control adds a meaningful independent capability, not a renamed duplicate. Changes to gallery metadata and the registry reflect actual source inventory; a source count becomes live only when the exact hosted deployment succeeds. Package publication is a separate outcome and remains accurately labeled when pending.
+
 ## Use the components
 
 Run a local HTTP server from the repository root; relative ES module and artwork URLs resolve against these source files.
