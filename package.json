@@ -20,6 +20,7 @@
     "optic-bench",
     "micrometer-bench",
     "chronograph-station",
-    "balance-station"
+    "balance-station",
+    "trace-recorder"
   ]
 }
