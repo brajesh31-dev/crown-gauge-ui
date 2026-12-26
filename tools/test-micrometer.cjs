@@ -3,11 +3,11 @@ const assert=require('node:assert/strict'),{chromium}=require(process.env.PLAYWR
 const server=spawn('python3',['-m','http.server','8767','--bind','127.0.0.1'],{cwd:path.resolve(__dirname,'..'),stdio:'ignore'});
 (async()=>{try{await new Promise(r=>setTimeout(r,350));const browser=await chromium.launch({headless:true});try{
 for(const width of [1280,390,320]){
-const page=await browser.newPage({viewport:{width,height:900},reducedMotion:width===320?'reduce':'no-preference'});const errors=[];page.on('pageerror',e=>errors.push(e.stack));page.on('response',r=>{if(r.status()>=400)errors.push(r.status()+' '+r.url())});
+const page=await browser.newPage({viewport:{width,height:900},reducedMotion:width===320?'reduce':'no-preference'});const errors=[],requests=[];page.on('request',r=>requests.push(r.url()));page.on('pageerror',e=>errors.push(e.stack));page.on('response',r=>{if(r.status()>=400)errors.push(r.status()+' '+r.url())});
 try{
 await page.goto('http://127.0.0.1:8767/micrometer-bench/');const mic=page.locator('cg-micrometer-bench[name=measurement]'),slider=mic.getByRole('slider'),handle=mic.getByRole('button',{name:/Move spindle/}),capture=mic.getByRole('button',{name:'Hold reading'});
 await page.waitForFunction(()=>{const e=document.querySelector('cg-micrometer-bench');return e.shadowRoot&&[...e.shadowRoot.querySelectorAll('img')].every(i=>i.complete&&i.naturalWidth>0)&&getComputedStyle(e.shadowRoot.querySelector('.spindle')).position==='absolute'});
-assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);assert.equal(await mic.evaluate(e=>[...e.shadowRoot.querySelectorAll('img')].every(i=>i.src.startsWith('data:image/webp;base64,'))),true);assert.ok(requests.some(r=>r.endsWith('/standalone.js')));assert.ok(!requests.some(r=>r.endsWith('.css')||r.endsWith('.webp')||r.endsWith('/micrometer-bench.js')),'single module requires no external asset or CSS');
 assert.deepEqual(await mic.evaluate(e=>e.value),{gap:10,specimen:'shim',captured:null});assert.equal(await capture.isEnabled(),false);
 await mic.evaluate(e=>{window.measureEvents=[];for(const t of ['input','change'])e.addEventListener(t,x=>window.measureEvents.push({type:t,value:x.detail}))});
 const before=await mic.locator('.spindle').boundingBox();const b=await handle.boundingBox();await page.mouse.move(b.x+b.width*.5,b.y+b.height*.5);await page.mouse.down();await page.mouse.move(b.x+b.width*.5-35,b.y+b.height*.5,{steps:6});await page.mouse.up();
