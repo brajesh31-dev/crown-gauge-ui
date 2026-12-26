@@ -37,6 +37,13 @@
       "name": "Optic Bench",
       "entry": "optic-bench/optic-bench.js",
       "demo": "optic-bench/index.html"
+    },
+    {
+      "slug": "micrometer-bench",
+      "tag": "cg-micrometer-bench",
+      "name": "Micrometer Bench",
+      "entry": "micrometer-bench/micrometer-bench.js",
+      "demo": "micrometer-bench/index.html"
     }
   ]
 }
