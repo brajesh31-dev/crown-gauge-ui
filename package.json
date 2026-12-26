@@ -19,6 +19,7 @@
     "movement-jig",
     "optic-bench",
     "micrometer-bench",
-    "chronograph-station"
+    "chronograph-station",
+    "balance-station"
   ]
 }
