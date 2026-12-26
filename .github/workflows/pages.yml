@@ -30,6 +30,7 @@ jobs:
           node tools/test-micrometer.cjs
           node tools/test-chronograph.cjs
           node tools/test-balance.cjs
+          node tools/test-trace.cjs
       - name: Assemble preview artifact
         run: node tools/assemble.cjs
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf
